@@ -160,8 +160,7 @@
           >
             <div class="service-card__header">
               <div class="service-card__icon">
-                <component :is="service.icon" />
-                ✦
+                {{ service.icon }}
               </div>
               <h3 class="service-card__title">{{ service.title }}</h3>
             </div>
@@ -295,7 +294,7 @@ const services = ref([
     description:
       "Sleek, responsive, animated sites that showcase your brand and drive conversions.",
 
-    icon: "WebIcon",
+    icon: "🌐",
   },
   {
     id: 2,
@@ -303,7 +302,7 @@ const services = ref([
     description:
       "Shopify and custom builds engineered to sell, not just look pretty.",
 
-    icon: "ShopIcon",
+    icon: "🛒",
   },
   {
     id: 3,
@@ -311,14 +310,15 @@ const services = ref([
     description:
       "From MVPs to scalable apps, built for rapid growth and validation.",
 
-    icon: "CodeIcon",
+    icon: "⚡",
   },
   {
-    id: 3,
+    id: 4,
     title: "Mobile Applications",
-    description: "",
+    description:
+      "Cross-platform apps that deliver smooth user experiences and drive engagement.",
 
-    icon: "CodeIcon",
+    icon: "📱",
   },
 ]);
 
@@ -347,35 +347,281 @@ const featuredProjects = ref([
   },
 ]);
 
+const { openCalendlyPopup } = useCalendly();
+
 onMounted(() => {
-  // Simple entrance animations without breaking visibility
   if (process.client) {
-    // Subtle hero animation
-    gsap.fromTo(
-      ".hero__headline",
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power2.out" }
-    );
+    // Create floating background elements
+    createFloatingElements();
 
-    gsap.fromTo(
-      ".hero__subtitle",
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, delay: 0.2, ease: "power2.out" }
-    );
+    // Hero section entrance
+    initHeroAnimations();
 
-    gsap.fromTo(
-      ".hero__cta",
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, delay: 0.4, ease: "power2.out" }
-    );
+    // Scroll-triggered section animations
+    initScrollAnimations();
 
-    gsap.fromTo(
-      ".hero__visual",
-      { scale: 0.95, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 1.2, delay: 0.6, ease: "power2.out" }
-    );
+    // Parallax effects
+    initParallaxEffects();
+
+    // Progress indicator
+    initScrollProgress();
   }
 });
+
+const createFloatingElements = () => {
+  // Create floating particles in the background
+  const particles = [];
+  for (let i = 0; i < 15; i++) {
+    const particle = document.createElement("div");
+    particle.className = "floating-particle";
+    particle.style.cssText = `
+      position: absolute;
+      width: ${Math.random() * 6 + 3}px;
+      height: ${Math.random() * 6 + 3}px;
+      background: rgba(139, 92, 246, ${Math.random() * 0.4 + 0.1});
+      border-radius: 50%;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      pointer-events: none;
+      z-index: 1;
+    `;
+    document.querySelector(".hero").appendChild(particle);
+    particles.push(particle);
+  }
+
+  // Animate particles with different speeds
+  particles.forEach((particle, i) => {
+    gsap.to(particle, {
+      y: `-=${Math.random() * 200 + 100}`,
+      x: `+=${Math.random() * 100 - 50}`,
+      rotation: 360,
+      duration: Math.random() * 15 + 10,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      delay: i * 0.2,
+    });
+  });
+};
+
+const initHeroAnimations = () => {
+  const tl = gsap.timeline();
+
+  tl.fromTo(
+    ".hero__headline",
+    { y: 100, opacity: 0, scale: 0.8 },
+    { y: 0, opacity: 1, scale: 1, duration: 1.4, ease: "power3.out" }
+  )
+    .fromTo(
+      ".hero__subtitle",
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1.2, ease: "power2.out" },
+      "-=1"
+    )
+    .fromTo(
+      ".hero__btn",
+      { y: 30, opacity: 0, scale: 0.8 },
+      { y: 0, opacity: 1, scale: 1, duration: 1, ease: "back.out(1.7)" },
+      "-=0.8"
+    )
+    .fromTo(
+      ".hero__visual",
+      { scale: 0.7, opacity: 0, rotation: -10 },
+      { scale: 1, opacity: 1, rotation: 0, duration: 1.6, ease: "power3.out" },
+      "-=1.2"
+    );
+};
+
+const initScrollAnimations = () => {
+  // About section slide up reveal
+  gsap.fromTo(
+    ".about-preview__text > *",
+    {
+      y: 40,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      stagger: 0.15,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".about-preview",
+        start: "top 70%",
+        end: "bottom 30%",
+        toggleActions: "play none none reverse",
+      },
+    }
+  );
+
+  // Services cards cascade animation
+  gsap.fromTo(
+    ".service-card",
+    {
+      y: 60,
+      opacity: 0,
+      rotation: (i) => (i % 2 === 0 ? 3 : -3),
+      scale: 0.95,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      rotation: 0,
+      scale: 1,
+      duration: 1.2,
+      stagger: {
+        amount: 0.6,
+        from: "start",
+      },
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".services-preview",
+        start: "top 75%",
+        end: "bottom 25%",
+        toggleActions: "play none none reverse",
+      },
+    }
+  );
+
+  // Portfolio cards slide from sides
+  gsap.fromTo(
+    ".portfolio-card",
+    {
+      x: (i) => (i % 2 === 0 ? -80 : 80),
+      opacity: 0,
+      rotationY: (i) => (i % 2 === 0 ? -10 : 10),
+    },
+    {
+      x: 0,
+      opacity: 1,
+      rotationY: 0,
+      duration: 1.2,
+      stagger: 0.2,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".portfolio-preview",
+        start: "top 70%",
+        end: "bottom 30%",
+        toggleActions: "play none none reverse",
+      },
+    }
+  );
+
+  // Stats counter animation
+  gsap.fromTo(
+    ".stat-card",
+    {
+      y: 30,
+      opacity: 0,
+      scale: 0.9,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      duration: 1,
+      stagger: 0.1,
+      ease: "back.out(1.4)",
+      scrollTrigger: {
+        trigger: ".about-preview__stats",
+        start: "top 75%",
+        toggleActions: "play none none reset",
+      },
+    }
+  );
+
+  // Final CTA morphing entrance
+  gsap.fromTo(
+    ".final-cta",
+    {
+      scale: 0.95,
+      opacity: 0,
+      y: 30,
+    },
+    {
+      scale: 1,
+      opacity: 1,
+      y: 0,
+      duration: 1.2,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: ".final-cta",
+        start: "top 80%",
+        toggleActions: "play none none reverse",
+      },
+    }
+  );
+};
+
+const initParallaxEffects = () => {
+  // Hero background parallax
+  gsap.to(".hero::before", {
+    yPercent: -30,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".hero",
+      start: "top top",
+      end: "bottom top",
+      scrub: 1,
+    },
+  });
+
+  // Service icons floating effect
+  gsap.to(".service-card__icon", {
+    y: (i) => -15 - i * 5,
+    rotation: (i) => (i % 2 === 0 ? 3 : -3),
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".services-preview",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: 2,
+    },
+  });
+
+  // Floating particles parallax
+  gsap.to(".floating-particle", {
+    y: (i) => -50 - i * 10,
+    x: (i) => (i % 2 === 0 ? 20 : -20),
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 3,
+    },
+  });
+};
+
+const initScrollProgress = () => {
+  // Create progress bar
+  const progressBar = document.createElement("div");
+  progressBar.className = "scroll-progress";
+  progressBar.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #8b5cf6, #a78bfa, #c4b5fd);
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+  `;
+  document.body.appendChild(progressBar);
+
+  // Animate progress bar based on scroll
+  gsap.to(progressBar, {
+    width: "100%",
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: 0.3,
+    },
+  });
+};
 </script>
 
 <style lang="scss" scoped>
@@ -727,16 +973,15 @@ onMounted(() => {
 }
 
 .service-card__icon {
-  width: 72px;
-  height: 72px;
+  width: 80px;
+  height: 80px;
   background: $gradient-primary;
   border-radius: $radius-2xl;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: $space-xl;
-  color: white;
-  font-size: $font-size-3xl;
+  font-size: 2.5rem;
   transition: all 0.3s ease;
   box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
   position: relative;
@@ -923,5 +1168,47 @@ onMounted(() => {
 .btn--large {
   padding: $space-lg $space-3xl;
   font-size: $font-size-lg;
+}
+
+// Floating particles and scroll enhancements
+.floating-particle {
+  border-radius: 50%;
+  backdrop-filter: blur(1px);
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+  }
+}
+
+// Enhanced scroll progress bar
+.scroll-progress {
+  transition: width 0.1s ease-out;
+}
+
+// Smooth scrolling for the entire page
+html {
+  scroll-behavior: smooth;
+}
+
+// Performance optimization for animations
+* {
+  will-change: auto;
+}
+
+.service-card,
+.portfolio-card,
+.stat-card,
+.hero__headline,
+.hero__subtitle {
+  will-change: transform, opacity;
 }
 </style> 
