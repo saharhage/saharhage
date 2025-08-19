@@ -80,6 +80,9 @@
     <section class="about-preview section">
       <div class="container">
         <div class="about-preview__content">
+          <div class="about-preview__image">
+            <img src="~/assets/images/saharpic.png" alt="About Preview" />
+          </div>
           <div class="about-preview__text">
             <h2 class="about-preview__title">
               I Build With an
@@ -155,16 +158,19 @@
             v-for="service in services"
             :key="service.id"
           >
-            <div class="service-card__icon">
-              <component :is="service.icon" />
+            <div class="service-card__header">
+              <div class="service-card__icon">
+                <component :is="service.icon" />
+                ✦
+              </div>
+              <h3 class="service-card__title">{{ service.title }}</h3>
             </div>
-            <h3 class="service-card__title">{{ service.title }}</h3>
             <p class="service-card__description">{{ service.description }}</p>
-            <ul class="service-card__features">
+            <!-- <ul class="service-card__features">
               <li v-for="feature in service.features" :key="feature">
                 {{ feature }}
               </li>
-            </ul>
+            </ul> -->
           </div>
         </div>
 
@@ -285,41 +291,33 @@ useHead({
 const services = ref([
   {
     id: 1,
-    title: "✦ Custom Websites",
+    title: "Custom Websites",
     description:
       "Sleek, responsive, animated sites that showcase your brand and drive conversions.",
-    features: [
-      "Motion-first UX",
-      "SEO optimized",
-      "Lightning fast",
-      "Conversion focused",
-    ],
+
     icon: "WebIcon",
   },
   {
     id: 2,
-    title: "✦ E-Commerce Stores",
+    title: "E-Commerce Stores",
     description:
       "Shopify and custom builds engineered to sell, not just look pretty.",
-    features: [
-      "Trust signals",
-      "Mobile-first design",
-      "Upsell optimization",
-      "Performance tuned",
-    ],
+
     icon: "ShopIcon",
   },
   {
     id: 3,
-    title: "✦ SaaS Platforms",
+    title: "SaaS Platforms",
     description:
       "From MVPs to scalable apps, built for rapid growth and validation.",
-    features: [
-      "Custom dashboards",
-      "Subscription systems",
-      "API integrations",
-      "Scalable architecture",
-    ],
+
+    icon: "CodeIcon",
+  },
+  {
+    id: 3,
+    title: "Mobile Applications",
+    description: "",
+
     icon: "CodeIcon",
   },
 ]);
@@ -386,7 +384,7 @@ onMounted(() => {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding-top: 120px;
+  padding-top: 140px;
   background: radial-gradient(
     ellipse at top,
     $color-surface 0%,
@@ -577,15 +575,18 @@ onMounted(() => {
 }
 
 .about-preview__content {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: $space-4xl;
+  display: flex;
   align-items: center;
+  width: 100%;
+  justify-content: space-between;
 
   @media (max-width: $breakpoint-desktop) {
-    grid-template-columns: 1fr;
-    gap: $space-3xl;
+    flex-wrap: wrap;
   }
+}
+
+.about-preview__text {
+  width: 40%;
 }
 
 .about-preview__title {
@@ -668,46 +669,105 @@ onMounted(() => {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: $space-2xl;
-  margin-bottom: $space-4xl;
-}
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: $space-xl;
+  margin-bottom: $space-2xl;
 
-.service-card {
-  background: $color-background;
-  padding: $space-3xl;
-  border-radius: $radius-2xl;
-  border: 1px solid $color-border;
-  transition: all $transition-base;
-
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: $shadow-xl;
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+    gap: $space-2xl;
   }
 }
 
+.service-card {
+  background: $color-surface;
+  padding: $space-xl;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-border;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(139, 92, 246, 0.05),
+      transparent
+    );
+    transition: left 0.6s;
+  }
+
+  &:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
+    border-color: rgba(139, 92, 246, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+
+    .service-card__icon {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+  }
+}
+
+.service-card__header {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
 .service-card__icon {
-  width: 60px;
-  height: 60px;
+  width: 72px;
+  height: 72px;
   background: $gradient-primary;
-  border-radius: $radius-xl;
+  border-radius: $radius-2xl;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: $space-xl;
   color: white;
-  font-size: $font-size-2xl;
+  font-size: $font-size-3xl;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: $radius-2xl;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 50%
+    );
+    pointer-events: none;
+  }
 }
 
 .service-card__title {
   font-size: $font-size-2xl;
-  margin-bottom: $space-md;
+  font-weight: $font-weight-bold;
+  margin-bottom: $space-lg;
+  color: $color-primary;
+  font-family: $font-family-display;
 }
 
 .service-card__description {
   color: $color-text-light;
-  margin-bottom: $space-lg;
-  line-height: 1.6;
+  margin-bottom: $space-xl;
+  line-height: 1.7;
+  font-size: $font-size-lg;
 }
 
 .service-card__features {
@@ -715,16 +775,32 @@ onMounted(() => {
 
   li {
     position: relative;
-    padding-left: $space-lg;
-    margin-bottom: $space-sm;
-    color: $color-text-light;
+    padding-left: $space-xl;
+    margin-bottom: $space-md;
+    color: $color-text;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    transition: color 0.2s ease;
 
     &::before {
       content: "✓";
       position: absolute;
       left: 0;
-      color: $color-success;
-      font-weight: bold;
+      top: 2px;
+      color: $color-accent;
+      font-weight: $font-weight-bold;
+      font-size: $font-size-lg;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(139, 92, 246, 0.1);
+      border-radius: $radius-sm;
+    }
+
+    &:hover {
+      color: $color-primary;
     }
   }
 }
