@@ -1,0 +1,851 @@
+<template>
+  <div class="homepage">
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__text">
+            <h1 class="hero__headline">
+              Websites, Apps &
+              <span class="gradient-text">Digital Products</span>
+              That Convert.
+            </h1>
+            <p class="hero__subtitle">
+              I help ambitious businesses, innovative startups, and visionary
+              creators transform their boldest ideas into
+              <strong>scalable digital experiences</strong> that don't just look
+              extraordinary — they
+              <strong>sell, engage, and drive exponential growth</strong>.
+            </p>
+            <div class="hero__cta">
+              <NuxtLink to="/contact" class="btn btn--primary hero__btn">
+                Book a Free Strategy Call
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </NuxtLink>
+              <NuxtLink to="/portfolio" class="btn btn--secondary">
+                View My Work
+              </NuxtLink>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__code-block">
+              <div class="code-header">
+                <div class="code-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="code-title">Digital Success</span>
+              </div>
+              <div class="code-content">
+                <div class="code-line">
+                  <span class="code-keyword">const</span>
+                  <span class="code-variable">business</span> = {
+                </div>
+                <div class="code-line code-indent">
+                  <span class="code-property">vision</span>:
+                  <span class="code-string">"Revolutionary idea"</span>,
+                </div>
+                <div class="code-line code-indent">
+                  <span class="code-property">growth</span>:
+                  <span class="code-number">exponential</span>,
+                </div>
+                <div class="code-line code-indent">
+                  <span class="code-property">revenue</span>:
+                  <span class="code-function">maximize</span>()
+                </div>
+                <div class="code-line">}</div>
+                <div class="code-line">
+                  <span class="code-comment"
+                    >// Let's build the future together</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Preview -->
+    <section class="about-preview section">
+      <div class="container">
+        <div class="about-preview__content">
+          <div class="about-preview__text">
+            <h2 class="about-preview__title">
+              I Build With an
+              <span class="gradient-text">Entrepreneur's Mindset</span>
+            </h2>
+            <p class="about-preview__description">
+              I'm <strong>Sahar</strong> — a developer who thinks like a founder
+              and builds like an artist.
+            </p>
+            <p>
+              Because I've launched my own ventures — from micro-SaaS platforms
+              to e-commerce empires — I understand what truly drives business
+              success:
+              <strong
+                >strategic thinking, conversion psychology, rapid iteration, and
+                relentless execution</strong
+              >.
+            </p>
+            <p>
+              When you partner with me, you're not just hiring someone to "make
+              it work." You're collaborating with someone who understands
+              business strategy as deeply as code architecture.
+            </p>
+            <NuxtLink to="/about" class="btn btn--secondary">
+              Discover My Journey
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </NuxtLink>
+          </div>
+          <div class="about-preview__stats">
+            <div class="stat-card">
+              <div class="stat-card__number">6+</div>
+              <div class="stat-card__label">Years of Excellence</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__number">50+</div>
+              <div class="stat-card__label">Projects Launched</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__number">∞</div>
+              <div class="stat-card__label">Possibilities Created</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="services-preview section">
+      <div class="container">
+        <div class="services-preview__header">
+          <h2 class="services-preview__title">
+            What I Can Build
+            <span class="gradient-text">For You</span>
+          </h2>
+          <p class="services-preview__subtitle">
+            From concept to conversion, I create digital experiences that drive
+            real business results
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div
+            class="service-card"
+            v-for="service in services"
+            :key="service.id"
+          >
+            <div class="service-card__icon">
+              <component :is="service.icon" />
+            </div>
+            <h3 class="service-card__title">{{ service.title }}</h3>
+            <p class="service-card__description">{{ service.description }}</p>
+            <ul class="service-card__features">
+              <li v-for="feature in service.features" :key="feature">
+                {{ feature }}
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="services-preview__cta">
+          <NuxtLink to="/services" class="btn btn--primary">
+            Explore All Services
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Preview -->
+    <section class="portfolio-preview section">
+      <div class="container">
+        <div class="portfolio-preview__header">
+          <h2 class="portfolio-preview__title">
+            Projects That Drive
+            <span class="gradient-text">Real Results</span>
+          </h2>
+          <p class="portfolio-preview__subtitle">
+            Every project tells a story of transformation, growth, and success
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <div
+            class="portfolio-card"
+            v-for="project in featuredProjects"
+            :key="project.id"
+          >
+            <div class="portfolio-card__image">
+              <div class="portfolio-card__placeholder">
+                <svg
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21" />
+                </svg>
+              </div>
+            </div>
+            <div class="portfolio-card__content">
+              <h3 class="portfolio-card__title">{{ project.title }}</h3>
+              <p class="portfolio-card__description">
+                {{ project.description }}
+              </p>
+              <div class="portfolio-card__tags">
+                <span
+                  v-for="tag in project.tags"
+                  :key="tag"
+                  class="portfolio-card__tag"
+                >
+                  {{ tag }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-preview__cta">
+          <NuxtLink to="/portfolio" class="btn btn--secondary">
+            View Complete Portfolio
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta section">
+      <div class="container">
+        <div class="final-cta__content">
+          <h2 class="final-cta__title">
+            Your Digital Success Story
+            <span class="gradient-text">Starts Here</span>
+          </h2>
+          <p class="final-cta__description">
+            Your website or app should be more than just "live." It should grow
+            your business, delight your users, and drive measurable results.
+            Let's make that vision reality.
+          </p>
+          <NuxtLink to="/contact" class="btn btn--primary btn--large">
+            Book Your Free Strategy Session
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from "vue";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Register GSAP plugins
+if (process.client) {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+// Meta tags
+useHead({
+  title: "Sahar Hage - Full-Stack Developer & Digital Architect",
+  meta: [
+    {
+      name: "description",
+      content:
+        "Websites, Apps & Digital Products That Convert. I help businesses transform ideas into scalable digital experiences that sell, engage, and drive growth.",
+    },
+  ],
+});
+
+// Services data
+const services = ref([
+  {
+    id: 1,
+    title: "✦ Custom Websites",
+    description:
+      "Sleek, responsive, animated sites that showcase your brand and drive conversions.",
+    features: [
+      "Motion-first UX",
+      "SEO optimized",
+      "Lightning fast",
+      "Conversion focused",
+    ],
+    icon: "WebIcon",
+  },
+  {
+    id: 2,
+    title: "✦ E-Commerce Stores",
+    description:
+      "Shopify and custom builds engineered to sell, not just look pretty.",
+    features: [
+      "Trust signals",
+      "Mobile-first design",
+      "Upsell optimization",
+      "Performance tuned",
+    ],
+    icon: "ShopIcon",
+  },
+  {
+    id: 3,
+    title: "✦ SaaS Platforms",
+    description:
+      "From MVPs to scalable apps, built for rapid growth and validation.",
+    features: [
+      "Custom dashboards",
+      "Subscription systems",
+      "API integrations",
+      "Scalable architecture",
+    ],
+    icon: "CodeIcon",
+  },
+]);
+
+// Featured projects data
+const featuredProjects = ref([
+  {
+    id: 1,
+    title: "Hydroshield Arabia",
+    description:
+      "Landing page for a UAE trade company, engineered for credibility and international trust.",
+    tags: ["Landing Page", "B2B", "Conversion"],
+  },
+  {
+    id: 2,
+    title: "Mooodify App",
+    description:
+      "Storytelling-driven website for emotional wellness app, connecting with young audiences.",
+    tags: ["SaaS Website", "Mobile App", "Storytelling"],
+  },
+  {
+    id: 3,
+    title: "Bayté Azka",
+    description:
+      "Shopify store with strategic CTA placement and trust signals for maximum conversions.",
+    tags: ["E-commerce", "Shopify", "Optimization"],
+  },
+]);
+
+onMounted(() => {
+  // Simple entrance animations without breaking visibility
+  if (process.client) {
+    // Subtle hero animation
+    gsap.fromTo(
+      ".hero__headline",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, ease: "power2.out" }
+    );
+
+    gsap.fromTo(
+      ".hero__subtitle",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, delay: 0.2, ease: "power2.out" }
+    );
+
+    gsap.fromTo(
+      ".hero__cta",
+      { y: 20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, delay: 0.4, ease: "power2.out" }
+    );
+
+    gsap.fromTo(
+      ".hero__visual",
+      { scale: 0.95, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1.2, delay: 0.6, ease: "power2.out" }
+    );
+  }
+});
+</script>
+
+<style lang="scss" scoped>
+// Hero Section
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 120px;
+  background: radial-gradient(
+    ellipse at top,
+    $color-surface 0%,
+    $color-background 50%
+  );
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 98px,
+      rgba(139, 92, 246, 0.03) 100px
+    );
+    pointer-events: none;
+  }
+}
+
+.hero__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4xl;
+  align-items: center;
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: 1fr;
+    gap: $space-3xl;
+    text-align: center;
+  }
+}
+
+.hero__headline {
+  font-size: clamp($font-size-4xl, 6vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: $space-xl;
+}
+
+.hero__subtitle {
+  font-size: $font-size-xl;
+  color: $color-text-light;
+  line-height: 1.6;
+  margin-bottom: $space-3xl;
+  max-width: 90%;
+
+  @media (max-width: $breakpoint-desktop) {
+    max-width: 100%;
+  }
+
+  strong {
+    color: $color-text;
+    font-weight: 600;
+  }
+}
+
+.hero__cta {
+  display: flex;
+  gap: $space-lg;
+  flex-wrap: wrap;
+
+  @media (max-width: $breakpoint-tablet) {
+    justify-content: center;
+  }
+}
+
+.hero__btn {
+  svg {
+    margin-left: $space-sm;
+    transition: transform $transition-base;
+  }
+
+  &:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+// Hero Visual
+.hero__code-block {
+  background: $color-surface;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid $color-border;
+  transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(139, 92, 246, 0.1) 50%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-md $space-lg;
+  background: rgba(52, 65, 85, 0.3);
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.code-dots {
+  display: flex;
+  gap: $space-sm;
+
+  span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+
+    &:nth-child(1) {
+      background: #ff5f56;
+    }
+    &:nth-child(2) {
+      background: #ffbd2e;
+    }
+    &:nth-child(3) {
+      background: #27ca3f;
+    }
+  }
+}
+
+.code-title {
+  color: $color-text-light;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  font-family: $font-family-primary;
+}
+
+.code-content {
+  padding: $space-xl;
+  font-family: "Monaco", "Menlo", monospace;
+  font-size: $font-size-sm;
+  line-height: 1.8;
+}
+
+.code-line {
+  margin-bottom: $space-sm;
+
+  &.code-indent {
+    padding-left: $space-lg;
+  }
+}
+
+.code-keyword {
+  color: #8b5cf6;
+}
+.code-variable {
+  color: #06b6d4;
+}
+.code-property {
+  color: #10b981;
+}
+.code-string {
+  color: #f59e0b;
+}
+.code-number {
+  color: #8b5cf6;
+}
+.code-function {
+  color: #ef4444;
+}
+.code-comment {
+  color: #94a3b8;
+}
+
+// About Preview
+.about-preview {
+  background: $color-background;
+}
+
+.about-preview__content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: $space-4xl;
+  align-items: center;
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: 1fr;
+    gap: $space-3xl;
+  }
+}
+
+.about-preview__title {
+  margin-bottom: $space-xl;
+}
+
+.about-preview__description {
+  font-size: $font-size-xl;
+  margin-bottom: $space-lg;
+
+  strong {
+    color: $color-text;
+    font-weight: 600;
+  }
+}
+
+.about-preview__stats {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  @media (max-width: $breakpoint-desktop) {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.stat-card {
+  text-align: center;
+  padding: $space-xl;
+  background: $color-surface;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-border;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.stat-card__number {
+  font-family: $font-family-display;
+  font-size: $font-size-4xl;
+  font-weight: 700;
+  color: $color-accent;
+  margin-bottom: $space-sm;
+}
+
+.stat-card__label {
+  color: $color-text-light;
+  font-weight: 500;
+}
+
+// Services Preview
+.services-preview {
+  background: $color-surface;
+}
+
+.services-preview__header {
+  text-align: center;
+  margin-bottom: $space-4xl;
+}
+
+.services-preview__title {
+  margin-bottom: $space-lg;
+}
+
+.services-preview__subtitle {
+  font-size: $font-size-xl;
+  color: $color-text-light;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: $space-2xl;
+  margin-bottom: $space-4xl;
+}
+
+.service-card {
+  background: $color-background;
+  padding: $space-3xl;
+  border-radius: $radius-2xl;
+  border: 1px solid $color-border;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-xl;
+  }
+}
+
+.service-card__icon {
+  width: 60px;
+  height: 60px;
+  background: $gradient-primary;
+  border-radius: $radius-xl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-xl;
+  color: white;
+  font-size: $font-size-2xl;
+}
+
+.service-card__title {
+  font-size: $font-size-2xl;
+  margin-bottom: $space-md;
+}
+
+.service-card__description {
+  color: $color-text-light;
+  margin-bottom: $space-lg;
+  line-height: 1.6;
+}
+
+.service-card__features {
+  list-style: none;
+
+  li {
+    position: relative;
+    padding-left: $space-lg;
+    margin-bottom: $space-sm;
+    color: $color-text-light;
+
+    &::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: $color-success;
+      font-weight: bold;
+    }
+  }
+}
+
+.services-preview__cta {
+  text-align: center;
+}
+
+// Portfolio Preview
+.portfolio-preview {
+  background: $color-background;
+}
+
+.portfolio-preview__header {
+  text-align: center;
+  margin-bottom: $space-4xl;
+}
+
+.portfolio-preview__title {
+  margin-bottom: $space-lg;
+}
+
+.portfolio-preview__subtitle {
+  font-size: $font-size-xl;
+  color: $color-text-light;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $space-2xl;
+  margin-bottom: $space-4xl;
+}
+
+.portfolio-card {
+  background: $color-background;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  border: 1px solid $color-border;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-xl;
+  }
+}
+
+.portfolio-card__image {
+  height: 200px;
+  background: $color-surface;
+  position: relative;
+}
+
+.portfolio-card__placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: $color-text-lighter;
+}
+
+.portfolio-card__content {
+  padding: $space-2xl;
+}
+
+.portfolio-card__title {
+  font-size: $font-size-xl;
+  margin-bottom: $space-md;
+}
+
+.portfolio-card__description {
+  color: $color-text-light;
+  margin-bottom: $space-lg;
+  line-height: 1.6;
+}
+
+.portfolio-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.portfolio-card__tag {
+  background: $color-surface;
+  color: $color-text-light;
+  padding: $space-xs $space-md;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: 500;
+}
+
+.portfolio-preview__cta {
+  text-align: center;
+}
+
+// Final CTA
+.final-cta {
+  background: $color-surface;
+  text-align: center;
+}
+
+.final-cta__content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.final-cta__title {
+  margin-bottom: $space-xl;
+}
+
+.final-cta__description {
+  font-size: $font-size-xl;
+  color: $color-text-light;
+  margin-bottom: $space-3xl;
+  line-height: 1.6;
+}
+
+.btn--large {
+  padding: $space-lg $space-3xl;
+  font-size: $font-size-lg;
+}
+</style> 
