@@ -29,8 +29,10 @@
             <div class="service-card__number">
               {{ String(index + 1).padStart(2, "0") }}
             </div>
-            <div class="service-card__icon" v-html="service.icon"></div>
-            <h3 class="service-card__title">{{ service.title }}</h3>
+            <div class="service-card__header">
+              <div class="service-card__icon" v-html="service.icon"></div>
+              <h3 class="service-card__title">{{ service.title }}</h3>
+            </div>
             <p class="service-card__description">{{ service.description }}</p>
             <ul class="service-card__features">
               <li v-for="feature in service.features" :key="feature">
@@ -164,7 +166,7 @@ const services = [
     </svg>`,
     title: "Custom Websites",
     description:
-      "Your website is your digital storefront. I build custom websites that combine sleek design, performance, and conversion psychology.",
+      "Your website is your digital storefront. I craft sites that don’t just look good — they perform.",
     features: [
       "Fully responsive & future-proof",
       "Built with Nuxt.js, Vue, SCSS for speed and flexibility",
@@ -173,7 +175,7 @@ const services = [
       "SEO-ready, lightning fast, optimized across all devices",
     ],
     result:
-      "A website that's not just a brand statement — but a sales machine.",
+      "A website that’s not just a brand statement — but a sales machine.",
   },
   {
     icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -183,15 +185,15 @@ const services = [
     </svg>`,
     title: "E-Commerce Development",
     description:
-      "I don't just build 'nice looking' stores. I build stores that sell.",
+      "I don’t just design pretty stores. I build e-commerce experiences that sell.",
     features: [
       "Shopify and custom storefronts",
       "Conversion-driven layouts with buyer-journey mapping",
-      "Trust signals, urgency, and upsells strategically placed",
+      "Trust signals, urgency, and upsells built-in",
       "Mobile-first, CTA-optimized for every stage of the funnel",
-      "Performance tuned for speed and reliability",
+      "Performance tuned for reliability and speed",
     ],
-    result: "If you're tired of traffic that doesn't convert, let's fix that.",
+    result: "If you’re tired of traffic that doesn’t convert, let’s fix that.",
   },
   {
     icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -205,30 +207,15 @@ const services = [
       <line x1="17" y1="7" x2="22" y2="7"/>
     </svg>`,
     title: "SaaS & Micro-SaaS Platforms",
-    description: "I help entrepreneurs launch fast, validate ideas, and scale.",
+    description:
+      "From MVPs to scalable platforms, I help founders validate fast, onboard smoothly, and scale effortlessly.",
     features: [
       "MVPs that attract first users quickly",
       "Custom dashboards, subscriptions, payments, and integrations",
       "Architected for scalability and growth",
-      "Perfect balance between fast launch and long-term reliability",
+      "A balance between fast launch and long-term reliability",
     ],
-    result:
-      "Whether you're building the next big thing or a niche tool, I'll help bring it to life.",
-  },
-  {
-    icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-      <line x1="12" y1="18" x2="12.01" y2="18"/>
-    </svg>`,
-    title: "Mobile App Development",
-    description: "Cross-platform apps that feel native and perform flawlessly.",
-    features: [
-      "Built with Flutter or hybrid Nuxt solutions",
-      "Lightweight, intuitive, and elegant UI",
-      "Features like notifications, real-time updates, and secure authentication",
-      "Ideal for startups and creators who want to launch quickly without sacrificing design",
-    ],
-    result: "Launch a mobile app that users actually enjoy using.",
+    result: "From MVP to market leader — let’s ship something real.",
   },
   {
     icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -236,15 +223,15 @@ const services = [
     </svg>`,
     title: "Web Animation & Interaction Design",
     description:
-      "Animation isn't fluff — it's storytelling. It's emotional UX.",
+      "Animation isn’t fluff — it’s storytelling. It’s how users connect emotionally with your brand.",
     features: [
       "GSAP scroll triggers, SVG morphs, 3D scenes",
-      "Smooth transitions, hover reveals, mouse-follow interactions",
-      "Scroll hijacking (done tastefully) for immersive experiences",
+      "Smooth transitions, hover reveals, micro-interactions",
+      "Scroll-based storytelling for immersive journeys",
       "Custom effects that make your brand unforgettable",
     ],
     result:
-      "People don't remember static sites. They remember the ones that move.",
+      "People don’t remember static sites. They remember the ones that move.",
   },
   {
     icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -254,14 +241,61 @@ const services = [
       <line x1="15" y1="9" x2="15.01" y2="9"/>
     </svg>`,
     title: "Performance & Optimization",
-    description: "A slow website kills conversions. I make sure yours flies.",
+    description:
+      "A slow site kills conversions. I make sure yours performs at its best — speed, Core Web Vitals, and reliability.",
     features: [
-      "Speed audits and rebuilds",
-      "Lazy loading, asset compression, smart code splitting",
-      "Lighthouse score boosters",
+      "Speed audits and full rebuilds",
+      "Lazy loading, smart compression, code splitting",
+      "Core Web Vitals & Lighthouse score boosters",
       "From bloated to sleek — turning slow sites into conversion rockets",
     ],
-    result: "A fast site isn't a luxury. It's survival.",
+    result: "A fast site isn’t a luxury. It’s survival.",
+  },
+  {
+    icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M3 12h18M3 6h18M3 18h18"/>
+    </svg>`,
+    title: "Marketing Integrations & Growth",
+    description:
+      "Your site should power your marketing, not block it. I integrate the tools you need to track, test, and grow profitably.",
+    features: [
+      "Pixel-perfect setups for Facebook, TikTok, and Google Ads",
+      "GA4 & Google Tag Manager implemented the right way",
+      "Heatmaps, funnels, and user insights with Hotjar & Mixpanel",
+      "A/B testing setups for continuous conversion lifts",
+    ],
+    result: "Better data means smarter growth. Let’s set it up right.",
+  },
+  {
+    icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M4 4h16v16H4z"/>
+    </svg>`,
+    title: "Maintenance & Support",
+    description:
+      "Launching is just the beginning. I provide ongoing support to keep your site secure, optimized, and ready to grow.",
+    features: [
+      "Regular updates, bug fixes, and improvements",
+      "New features rolled out without downtime",
+      "Performance monitoring and optimization over time",
+      "Priority support when you need it most",
+    ],
+    result: "Stay focused on growth. I’ll handle the rest.",
+  },
+  {
+    icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+      <line x1="12" y1="18" x2="12.01" y2="18"/>
+    </svg>`,
+    title: "Mobile App Development",
+    description:
+      "When needed, I also build cross-platform mobile apps that feel native and perform flawlessly.",
+    features: [
+      "Built with Flutter",
+      "Lightweight, intuitive, and elegant UI",
+      "Features like notifications, real-time updates, and secure authentication",
+      "Ideal for startups and creators who want to launch quickly without sacrificing design",
+    ],
+    result: "Launch a mobile app that users actually enjoy using.",
   },
 ];
 
@@ -272,20 +306,20 @@ const processSteps = [
       "We start by understanding your business, goals, and target audience.",
     details: [
       "Business analysis and competitor research",
-      "User journey mapping and conversion optimization",
-      "Technical requirements and architecture planning",
+      "User journey mapping and conversion-focused planning",
+      "Technical requirements and architecture setup",
       "Timeline and milestone definition",
     ],
   },
   {
-    title: "Design & Prototyping",
+    title: "Design Implementation",
     description:
-      "Creating wireframes and designs that prioritize user experience and conversions.",
+      "Turning approved designs into functional, responsive layouts that put UX and conversions first.",
     details: [
-      "User interface design and prototyping",
-      "Interactive mockups for stakeholder review",
-      "Design system creation for consistency",
-      "Mobile-first responsive design approach",
+      "Pixel-perfect builds from Figma, Sketch, or existing assets",
+      "Consistent design systems and reusable components",
+      "Mobile-first responsive execution",
+      "Smooth animations and interaction details",
     ],
   },
   {
@@ -294,7 +328,7 @@ const processSteps = [
       "Building your solution with clean code, best practices, and thorough testing.",
     details: [
       "Agile development with regular check-ins",
-      "Cross-browser and device testing",
+      "Cross-browser and cross-device testing",
       "Performance optimization and security implementation",
       "Quality assurance and bug fixing",
     ],
@@ -355,7 +389,7 @@ const faqs = [
 
 .services-hero {
   padding-top: 140px;
-  padding-bottom: $space-4xl;
+  padding-bottom: $space-2xl;
   background: radial-gradient(
     ellipse at top,
     $color-surface 0%,
@@ -401,7 +435,7 @@ const faqs = [
 }
 
 .services-grid {
-  padding: $space-4xl 0;
+  padding-bottom: $space-4xl;
 
   &__content {
     display: grid;
@@ -429,6 +463,13 @@ const faqs = [
     border-color: $color-accent;
   }
 
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    margin-bottom: $space-md;
+  }
+
   &__number {
     position: absolute;
     top: $space-lg;
@@ -439,8 +480,6 @@ const faqs = [
   }
 
   &__icon {
-    margin-bottom: $space-lg;
-
     svg {
       stroke: $color-accent;
     }
@@ -449,7 +488,6 @@ const faqs = [
   &__title {
     font-size: $font-size-xl;
     font-weight: 700;
-    margin-bottom: $space-md;
     color: $color-primary;
   }
 

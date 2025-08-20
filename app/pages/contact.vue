@@ -437,7 +437,6 @@ const faqs = [
 
 .contact-hero {
   padding-top: 140px;
-  padding-bottom: $space-4xl;
   background: radial-gradient(
     ellipse at top,
     $color-surface 0%,
@@ -483,7 +482,7 @@ const faqs = [
 }
 
 .contact-methods {
-  padding: $space-4xl 0;
+  padding: $space-xl 0;
 
   &__grid {
     display: grid;

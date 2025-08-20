@@ -281,31 +281,38 @@ useHead({
 const timeline = ref([
   {
     id: 1,
-    year: "2018",
+    year: "2019",
     title: "The Journey Begins",
     description:
-      "Started my development journey with a passion for creating digital solutions that solve real problems.",
+      "Started my development journey with a passion for creating digital solutions that solve real problems. I started with a passion for creating digital solutions that solve real problems.",
   },
   {
     id: 2,
     year: "2020",
-    title: "First Entrepreneurial Venture",
+    title: "Entrepreneurial Spark",
     description:
-      "Launched my first micro-SaaS platform, learning the crucial balance between technical excellence and business viability.",
+      "Began exploring entrepreneurship, studying business models, laying the foundation for future ventures, and testing multiple micro-saas",
   },
   {
     id: 3,
     year: "2022",
-    title: "E-commerce Success",
+    title: "Freelance Growth",
     description:
-      "Built and scaled multiple e-commerce platforms, mastering conversion optimization and user experience design.",
+      "Gained momentum as a freelance developer, working on e-commerce and business websites while sharpening my skills in performance, SEO, and conversions.",
   },
   {
     id: 4,
     year: "2024",
-    title: "Full-Stack Mastery",
+    title: "Bayté Azka",
     description:
-      "Evolved into a complete digital architect, helping businesses transform their entire digital presence.",
+      "Co-founded Bayté Azka, an eCommerce brand for innovative kitchen and home gadgets, managing everything from development to marketing and paid ads.",
+  },
+  {
+    id: 5,
+    year: "2025",
+    title: "Expanding Horizons",
+    description:
+      "Dived deeper into entrepreneurship by developing multiple ventures, SaaS concepts, eCommerce stores, and digital products, expanding from client work into scalable businesses.",
   },
 ]);
 
@@ -341,6 +348,8 @@ const businessSkills = ref([
   "Zapier",
   "Airtable",
   "Notion",
+  "Klaviyo",
+  "Figma",
 ]);
 
 const analyticsSkills = ref([
@@ -350,6 +359,7 @@ const analyticsSkills = ref([
   "Hotjar",
   "Mixpanel",
   "Conversion Optimization",
+  "Meta Ads Manager ",
 ]);
 
 // Stats data
