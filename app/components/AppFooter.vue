@@ -4,6 +4,18 @@
       <div class="footer__content">
         <!-- Logo & Description -->
         <div class="footer__brand">
+          <div class="footer__logo">
+            <img
+              src="~/assets/images/logo.png"
+              alt="Sahar Hage"
+              class="footer__logo-image"
+              @error="showTextLogo = true"
+              v-if="!showTextLogo"
+            />
+            <span v-else class="footer__logo-text gradient-text"
+              >Sahar Hage</span
+            >
+          </div>
           <h3 class="gradient-text mb-md">Sahar Hage</h3>
           <p class="footer__description">
             Building digital experiences that convert visitors into customers
@@ -34,51 +46,7 @@
                 />
               </svg>
             </a>
-            <a href="#" class="footer__social-link" aria-label="Twitter">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
-                />
-              </svg>
-            </a>
           </div>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer__links">
-          <h4 class="footer__title">Quick Links</h4>
-          <ul class="footer__nav">
-            <li><NuxtLink to="/" class="footer__link">Home</NuxtLink></li>
-            <li><NuxtLink to="/about" class="footer__link">About</NuxtLink></li>
-            <li>
-              <NuxtLink to="/services" class="footer__link">Services</NuxtLink>
-            </li>
-            <li>
-              <NuxtLink to="/portfolio" class="footer__link"
-                >Portfolio</NuxtLink
-              >
-            </li>
-            <li>
-              <NuxtLink to="/contact" class="footer__link">Contact</NuxtLink>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Services -->
-        <div class="footer__links">
-          <h4 class="footer__title">Services</h4>
-          <ul class="footer__nav">
-            <li><span class="footer__link">Web Development</span></li>
-            <li><span class="footer__link">Mobile Apps</span></li>
-            <li><span class="footer__link">E-commerce</span></li>
-            <li><span class="footer__link">SaaS Development</span></li>
-            <li><span class="footer__link">UI/UX Design</span></li>
-          </ul>
         </div>
 
         <!-- Contact -->
@@ -89,6 +57,12 @@
               <span class="footer__contact-label">Email:</span>
               <a href="mailto:hello@saharhage.com" class="footer__contact-link">
                 hello@saharhage.com
+              </a>
+            </p>
+            <p class="footer__contact-item">
+              <span class="footer__contact-label">Phone:</span>
+              <a href="tel:+9613475407" class="footer__contact-link">
+                +9613475407
               </a>
             </p>
             <p class="footer__contact-item">
@@ -107,50 +81,62 @@
         <p class="footer__copyright">
           © {{ currentYear }} Sahar Hage. Crafted with precision and passion.
         </p>
-        <div class="footer__bottom-links">
-          <a href="#" class="footer__bottom-link">Privacy Policy</a>
-          <a href="#" class="footer__bottom-link">Terms of Service</a>
-        </div>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, ref } from "vue";
 
 const currentYear = computed(() => new Date().getFullYear());
+const showTextLogo = ref(false);
 </script>
 
 <style lang="scss" scoped>
 .footer {
   background: $color-surface;
   border-top: 1px solid $color-border;
-  padding: $space-4xl 0 $space-2xl;
+  padding: $space-2xl 0 $space-lg;
 
   @media (max-width: $breakpoint-tablet) {
-    padding: $space-4xl 0 $space-xl;
+    padding: $space-xl 0 $space-md;
   }
 }
 
 .footer__content {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1.5fr;
-  gap: $space-3xl;
-  margin-bottom: $space-3xl;
-
-  @media (max-width: $breakpoint-desktop) {
-    grid-template-columns: 1fr 1fr;
-    gap: $space-2xl;
-  }
+  grid-template-columns: 2fr 1.5fr;
+  gap: $space-2xl;
+  margin-bottom: $space-2xl;
 
   @media (max-width: $breakpoint-tablet) {
     grid-template-columns: 1fr;
-    gap: $space-xl;
+    gap: $space-lg;
   }
 }
 
 .footer__brand {
+  .footer__logo {
+    margin-bottom: $space-md;
+
+    &-image {
+      height: 50px;
+      width: auto;
+      transition: all $transition-base;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    &-text {
+      font-family: $font-family-display;
+      font-size: $font-size-xl;
+      font-weight: 700;
+    }
+  }
+
   h3 {
     font-family: $font-family-display;
     font-size: $font-size-xl;
@@ -206,24 +192,6 @@ const currentYear = computed(() => new Date().getFullYear());
   margin-bottom: $space-lg;
 }
 
-.footer__nav {
-  list-style: none;
-
-  li {
-    margin-bottom: $space-sm;
-  }
-}
-
-.footer__link {
-  color: $color-text-light;
-  transition: color $transition-base;
-  display: inline-block;
-
-  &:hover {
-    color: $color-accent;
-  }
-}
-
 .footer__contact-info {
   margin-bottom: $space-lg;
 }
@@ -254,39 +222,14 @@ const currentYear = computed(() => new Date().getFullYear());
 
 .footer__bottom {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  padding-top: $space-xl;
+  padding-top: $space-lg;
   border-top: 1px solid $color-border;
-
-  @media (max-width: $breakpoint-tablet) {
-    flex-direction: column;
-    gap: $space-md;
-    text-align: center;
-  }
 }
 
 .footer__copyright {
   color: $color-text-lighter;
   font-size: $font-size-sm;
-}
-
-.footer__bottom-links {
-  display: flex;
-  gap: $space-lg;
-
-  @media (max-width: $breakpoint-tablet) {
-    gap: $space-md;
-  }
-}
-
-.footer__bottom-link {
-  color: $color-text-lighter;
-  font-size: $font-size-sm;
-  transition: color $transition-base;
-
-  &:hover {
-    color: $color-accent;
-  }
 }
 </style> 

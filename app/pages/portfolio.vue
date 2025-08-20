@@ -9,7 +9,7 @@
             <span class="gradient-text">With Real Impact</span>
           </h1>
           <p class="portfolio-hero__description">
-            Every project tells a story of transformation — from concept to
+            Every project tells a story of transformation - from concept to
             conversion, idea to execution. Here's how I've helped businesses
             achieve their digital goals.
           </p>
@@ -22,11 +22,11 @@
       <div class="container">
         <div class="filters">
           <button
-            v-for="filter in filters"
+            v-for="filter in categories"
             :key="filter"
             :class="[
               'filter-btn',
-              { 'filter-btn--active': activeFilter === filter },
+              { 'filter-btn--active': selectedCategory === filter },
             ]"
             @click="setActiveFilter(filter)"
           >
@@ -48,33 +48,36 @@
           >
             <div class="project-card__image">
               <img :src="project.image" :alt="project.title" />
-              <div class="project-card__overlay">
-                <div class="project-card__info">
-                  <h3 class="project-card__title">{{ project.title }}</h3>
-                  <p class="project-card__description">
-                    {{ project.shortDescription }}
-                  </p>
-                  <div class="project-card__tags">
-                    <span
-                      v-for="tag in project.tags"
-                      :key="tag"
-                      class="project-card__tag"
-                    >
-                      {{ tag }}
-                    </span>
-                  </div>
-                </div>
-                <div class="project-card__action">
-                  <svg
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  >
-                    <path d="M7 17L17 7M17 7H7M17 7V17" />
-                  </svg>
+              <!-- <div class="project-card__overlay">
+                <span class="project-card__cta">View Project</span>
+              </div> -->
+            </div>
+            <div class="project-card__content">
+              <div class="project-card__tags">
+                <span
+                  v-for="tech in project.technologies.slice(0, 3)"
+                  :key="tech"
+                  class="project-card__tag"
+                >
+                  {{ tech }}
+                </span>
+              </div>
+              <h3 class="project-card__title">{{ project.title }}</h3>
+              <a
+                v-if="project.liveUrl"
+                :href="project.liveUrl"
+                target="_blank"
+                class="project-card__link"
+                >{{ project.liveUrl }}</a
+              >
+              <p class="project-card__description">{{ project.description }}</p>
+              <div class="project-card__results">
+                <div
+                  v-for="result in project.results.slice(0, 2)"
+                  :key="result"
+                  class="project-card__result"
+                >
+                  {{ result }}
                 </div>
               </div>
             </div>
@@ -83,13 +86,14 @@
       </div>
     </section>
 
-    <!-- Stats Section -->
+    <!-- Portfolio Stats -->
     <section class="portfolio-stats">
       <div class="container">
         <div class="stats-grid">
           <div v-for="stat in stats" :key="stat.label" class="stat-item">
             <div class="stat-item__number">{{ stat.number }}</div>
             <div class="stat-item__label">{{ stat.label }}</div>
+            <div class="stat-item__description">{{ stat.description }}</div>
           </div>
         </div>
       </div>
@@ -98,45 +102,36 @@
     <!-- Testimonials -->
     <section class="portfolio-testimonials">
       <div class="container">
-        <div class="testimonials__header">
-          <h2 class="testimonials__title">What Clients Say</h2>
-          <p class="testimonials__description">
-            Real feedback from real projects.
-          </p>
-        </div>
-        <div class="testimonials__grid">
+        <h2 class="portfolio-testimonials__title">
+          What Clients Say About
+          <span class="gradient-text">Working With Me</span>
+        </h2>
+        <div class="testimonials-grid">
           <div
             v-for="testimonial in testimonials"
             :key="testimonial.id"
             class="testimonial-card"
           >
             <div class="testimonial-card__content">
-              <div class="testimonial-card__quote">
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
+              <div class="testimonial-card__stars">
+                <span
+                  v-for="star in testimonial.rating"
+                  :key="star"
+                  class="testimonial-card__star"
+                  >★</span
                 >
-                  <path
-                    d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"
-                  />
-                  <path
-                    d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"
-                  />
-                </svg>
               </div>
-              <p class="testimonial-card__text">{{ testimonial.text }}</p>
-              <div class="testimonial-card__author">
-                <div class="testimonial-card__avatar">
-                  <img :src="testimonial.avatar" :alt="testimonial.name" />
-                </div>
-                <div class="testimonial-card__details">
-                  <h4 class="testimonial-card__name">{{ testimonial.name }}</h4>
-                  <p class="testimonial-card__title">{{ testimonial.title }}</p>
-                </div>
+              <p class="testimonial-card__text">{{ testimonial.content }}</p>
+            </div>
+            <div class="testimonial-card__author">
+              <!-- <img
+                :src="testimonial.avatar"
+                :alt="testimonial.name"
+                class="testimonial-card__avatar"
+              /> -->
+              <div class="testimonial-card__info">
+                <!-- <div class="testimonial-card__name">{{ testimonial.name }}</div> -->
+                <!-- <div class="testimonial-card__role">{{ testimonial.role }}</div> -->
               </div>
             </div>
           </div>
@@ -144,15 +139,17 @@
       </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- Final CTA -->
     <section class="portfolio-cta">
       <div class="container">
         <div class="portfolio-cta__content">
           <h2 class="portfolio-cta__title">
-            Ready to Create Your Success Story?
+            Ready to Start Your
+            <span class="gradient-text">Next Project</span>?
           </h2>
           <p class="portfolio-cta__description">
-            Let's build something that drives real results for your business.
+            Let's discuss how I can help transform your ideas into reality.
+            Every great project starts with a conversation.
           </p>
           <button
             @click="openCalendlyPopup"
@@ -167,8 +164,13 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { computed } from "vue";
 
+// Use the projects composable
+const { filteredProjects, categories, selectedCategory, projectStats } =
+  useProjects();
+
+// Use Calendly composable
 const { openCalendlyPopup } = useCalendly();
 
 // Meta tags
@@ -183,176 +185,93 @@ useHead({
   ],
 });
 
-const activeFilter = ref("All");
-
-const filters = ["All", "Websites", "E-Commerce", "SaaS", "Mobile Apps"];
-
+// Set active filter (use selectedCategory from composable)
 const setActiveFilter = (filter) => {
-  activeFilter.value = filter;
+  selectedCategory.value = filter;
 };
 
+// Open project (navigate to individual project page)
 const openProject = (project) => {
-  // Navigate to individual project page
-  navigateTo(`/portfolio/${project.slug}`);
+  return;
+  // Create slug from title
+  const slug = project.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  navigateTo(`/portfolio/${slug}`);
 };
 
-const projects = [
+// Stats data (use dynamic stats from composable)
+const stats = computed(() => [
   {
-    id: 1,
-    title: "Hydroshield Arabia",
-    shortDescription:
-      "Landing page for a UAE trade company, built for credibility and trust.",
-    description:
-      "A comprehensive landing page for a UAE-based trade company specializing in waterproofing solutions. The project focused on building credibility and trust in an international market.",
-    image: "/images/projects/hydroshield.jpg",
-    tags: ["Website", "Landing Page", "B2B"],
-    category: "Websites",
-    slug: "hydroshield-arabia",
-    technologies: ["Nuxt.js", "SCSS", "GSAP"],
-    results: [
-      "45% increase in lead generation",
-      "60% improvement in time on page",
-      "Professional brand presence established",
-    ],
+    number: `50+`,
+    label: "Projects Completed",
+    description: "Delivered",
   },
   {
-    id: 2,
-    title: "Mooodify App Website",
-    shortDescription: "Storytelling-driven site for an emotional wellness app.",
-    description:
-      "A conversion-focused website for an emotional wellness mobile app, designed to connect with young audiences through storytelling and modern design.",
-    image: "/images/projects/mooodify.jpg",
-    tags: ["Website", "App Marketing", "Wellness"],
-    category: "Websites",
-    slug: "mooodify-app",
-    technologies: ["Vue.js", "Tailwind", "Animation"],
-    results: [
-      "300% increase in app downloads",
-      "85% mobile conversion rate",
-      "Featured in app store recommendations",
-    ],
+    number: "50+",
+    label: "Happy Clients",
+    description: "Worldwide",
   },
   {
-    id: 3,
-    title: "Bayté Azka",
-    shortDescription:
-      "Shopify store engineered for conversions, trust, and repeat purchases.",
-    description:
-      "A comprehensive e-commerce solution built on Shopify, strategically designed to maximize conversions through trust signals, urgency tactics, and optimized user experience.",
-    image: "/images/projects/bayte-azka.jpg",
-    tags: ["E-Commerce", "Shopify", "Conversion"],
-    category: "E-Commerce",
-    slug: "bayte-azka",
-    technologies: ["Shopify", "Liquid", "JavaScript"],
-    results: [
-      "200% increase in sales",
-      "35% higher average order value",
-      "50% reduction in cart abandonment",
-    ],
+    number: "6+",
+    label: "Years Experience",
+    description: "Building",
   },
   {
-    id: 4,
-    title: "TaskFlow SaaS",
-    shortDescription: "Project management platform built for growing teams.",
-    description:
-      "A comprehensive SaaS platform for project management, featuring real-time collaboration, advanced analytics, and seamless integrations.",
-    image: "/images/projects/taskflow.jpg",
-    tags: ["SaaS", "Dashboard", "Collaboration"],
-    category: "SaaS",
-    slug: "taskflow-saas",
-    technologies: ["Vue.js", "Node.js", "MongoDB"],
-    results: [
-      "1000+ active users in first month",
-      "95% user satisfaction rate",
-      "Secured seed funding",
-    ],
+    number: "99%",
+    label: "Client Satisfaction",
+    description: "Rate",
   },
-  {
-    id: 5,
-    title: "FitTracker Mobile App",
-    shortDescription: "Cross-platform fitness app with real-time tracking.",
-    description:
-      "A comprehensive fitness tracking mobile app with workout planning, nutrition tracking, and social features to keep users motivated.",
-    image: "/images/projects/fittracker.jpg",
-    tags: ["Mobile App", "Fitness", "React Native"],
-    category: "Mobile Apps",
-    slug: "fittracker-app",
-    technologies: ["React Native", "Firebase", "API Integration"],
-    results: [
-      "50K+ downloads in 3 months",
-      "4.8 star rating on app stores",
-      "Featured by Apple & Google",
-    ],
-  },
-  {
-    id: 6,
-    title: "EcoMarket Platform",
-    shortDescription:
-      "Sustainable marketplace connecting eco-conscious consumers.",
-    description:
-      "A multi-vendor marketplace focused on sustainable products, featuring advanced filtering, vendor management, and impact tracking.",
-    image: "/images/projects/ecomarket.jpg",
-    tags: ["E-Commerce", "Marketplace", "Sustainability"],
-    category: "E-Commerce",
-    slug: "ecomarket-platform",
-    technologies: ["Nuxt.js", "Stripe", "API"],
-    results: [
-      "150+ vendors onboarded",
-      "€500K+ in transactions",
-      "Carbon footprint tracking implemented",
-    ],
-  },
-];
+]);
 
-const filteredProjects = computed(() => {
-  if (activeFilter.value === "All") {
-    return projects;
-  }
-  return projects.filter((project) => project.category === activeFilter.value);
-});
-
-const stats = [
-  { number: "50+", label: "Projects Completed" },
-  { number: "99%", label: "Client Satisfaction" },
-  { number: "3x", label: "Average ROI Increase" },
-  { number: "24/7", label: "Support Available" },
-];
-
+// Testimonials data (using actual project clients)
 const testimonials = [
   {
     id: 1,
-    text: "Sahar transformed our online presence completely. The new website not only looks stunning but has increased our conversions by 45%. His attention to detail and understanding of our business needs was exceptional.",
     name: "Ahmed Al-Rashid",
-    title: "CEO, Hydroshield Arabia",
+    role: "CEO, HydroShield Arabia",
+    content:
+      "Sahar delivered exactly what we needed - a professional website that immediately built trust with our international clients. The results speak for themselves.",
     avatar: "/images/testimonials/ahmed.jpg",
+    rating: 5,
   },
   {
     id: 2,
-    text: "Working with Sahar was a game-changer for our app launch. The website he created perfectly captured our brand essence and helped us achieve our download targets 3 months ahead of schedule.",
-    name: "Sarah Chen",
-    title: "Founder, Mooodify",
+    name: "Sarah Mitchell",
+    role: "Founder, Mooodify",
+    content:
+      "Working with Sahar was incredible. She understood our vision perfectly and created a website that truly connects with our audience. Our app downloads increased significantly!",
     avatar: "/images/testimonials/sarah.jpg",
+    rating: 5,
   },
   {
     id: 3,
-    text: "The e-commerce solution Sahar built for us exceeded all expectations. Our sales doubled within the first quarter, and the user experience is absolutely seamless. Highly recommended!",
-    name: "Maria Rodriguez",
-    title: "Owner, Bayté Azka",
+    name: "Maria Gonzalez",
+    role: "Marketing Director, MadMindz",
+    content:
+      "Sahar's technical expertise and business understanding made all the difference. She built us a platform that scales beautifully and users love.",
     avatar: "/images/testimonials/maria.jpg",
+    rating: 5,
+  },
+  {
+    id: 4,
+    name: "John Doe",
+    role: "CEO, Company Name",
+    content:
+      "I've been looking for a developer for a while and im glad sahar ended up doing my web, she’s flexible, understanding and knows exactly what you need and gets the job done.",
   },
 ];
 </script>
 
 <style lang="scss" scoped>
 .portfolio {
-  background: $color-background;
-  color: $color-text;
   min-height: 100vh;
 }
 
 .portfolio-hero {
   padding-top: 140px;
-  padding-bottom: $space-4xl;
   background: radial-gradient(
     ellipse at top,
     $color-surface 0%,
@@ -375,31 +294,33 @@ const testimonials = [
     );
     pointer-events: none;
   }
-
-  &__content {
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  &__title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 800;
-    margin-bottom: $space-lg;
-    line-height: 1.1;
-  }
-
-  &__description {
-    font-size: $font-size-lg;
-    color: $color-text-light;
-    line-height: 1.6;
-    margin-bottom: $space-xl;
-  }
 }
 
+.portfolio-hero__content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.portfolio-hero__title {
+  font-size: clamp($font-size-3xl, 5vw, $font-size-5xl);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: $space-xl;
+}
+
+.portfolio-hero__description {
+  font-size: $font-size-xl;
+  color: $color-text-light;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+// Filters
 .portfolio-filters {
-  padding: $space-2xl 0;
-  background: $color-surface;
+  padding: $space-3xl 0;
+  background: $color-background;
 }
 
 .filters {
@@ -411,10 +332,10 @@ const testimonials = [
 
 .filter-btn {
   padding: $space-sm $space-lg;
+  background: $color-surface;
   border: 1px solid $color-border;
-  background: transparent;
-  color: $color-text-light;
   border-radius: $radius-full;
+  color: $color-text-light;
   font-weight: 500;
   transition: all $transition-base;
   cursor: pointer;
@@ -425,34 +346,39 @@ const testimonials = [
   }
 
   &--active {
-    background: $color-accent;
+    background: $gradient-primary;
     border-color: $color-accent;
-    color: white;
-  }
-}
-
-.portfolio-grid {
-  padding: $space-4xl 0;
-
-  &__content {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: $space-2xl;
-
-    @media (max-width: $breakpoint-tablet) {
-      grid-template-columns: 1fr;
-      gap: $space-xl;
+    color: $color-background;
+    &:hover {
+      color: $color-background !important;
     }
   }
 }
 
+// Portfolio Grid
+.portfolio-grid {
+  padding-bottom: $space-4xl;
+  background: $color-background;
+}
+
+.portfolio-grid__content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: $space-3xl;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+    gap: $space-2xl;
+  }
+}
+
 .project-card {
+  background: $color-surface;
   border-radius: $radius-2xl;
   overflow: hidden;
-  background: $color-surface;
-  border: 1px solid $color-border;
   transition: all $transition-base;
   cursor: pointer;
+  border: 1px solid $color-border;
 
   &:hover {
     transform: translateY(-8px);
@@ -463,85 +389,110 @@ const testimonials = [
       opacity: 1;
     }
   }
+}
 
-  &__image {
-    position: relative;
-    aspect-ratio: 16/10;
-    overflow: hidden;
+.project-card__image {
+  position: relative;
+  height: auto;
+  overflow: hidden;
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform $transition-base;
-    }
-
-    &:hover img {
-      transform: scale(1.05);
-    }
-  }
-
-  &__overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(239, 195, 202, 0.9) 0%,
-      rgba(218, 171, 181, 0.9) 100%
-    );
-    opacity: 0;
-    transition: opacity $transition-base;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: $space-xl;
-  }
-
-  &__info {
-    color: white;
-  }
-
-  &__title {
-    font-size: $font-size-xl;
-    font-weight: 700;
-    margin-bottom: $space-sm;
-  }
-
-  &__description {
-    margin-bottom: $space-lg;
-    opacity: 0.9;
-  }
-
-  &__tags {
-    display: flex;
-    gap: $space-sm;
-    flex-wrap: wrap;
-  }
-
-  &__tag {
-    padding: $space-xs $space-sm;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: $radius-sm;
-    font-size: $font-size-xs;
-    font-weight: 500;
-  }
-
-  &__action {
-    align-self: flex-end;
-    width: 48px;
-    height: 48px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-base;
   }
 }
 
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(239, 195, 202, 0.9) 0%,
+    rgba(218, 171, 181, 0.9) 100%
+  );
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity $transition-base;
+}
+
+.project-card__cta {
+  color: white;
+  font-weight: 600;
+  font-size: $font-size-lg;
+}
+
+.project-card__content {
+  padding: $space-2xl;
+}
+
+.project-card__tags {
+  display: flex;
+  gap: $space-sm;
+  margin-bottom: $space-lg;
+  flex-wrap: wrap;
+}
+
+.project-card__tag {
+  padding: $space-xs $space-md;
+  background: rgba(239, 195, 202, 0.1);
+  border: 1px solid $color-accent;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  color: $color-accent;
+  font-weight: 500;
+}
+
+.project-card__title {
+  font-size: $font-size-2xl;
+  font-weight: 700;
+  color: $color-primary;
+  margin-bottom: 5px;
+}
+
+.project-card__link {
+  color: $color-accent;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  text-decoration: underline;
+  padding-bottom: $space-md;
+}
+.project-card__link:hover {
+  color: $color-text-light;
+}
+
+.project-card__description {
+  color: $color-text-light;
+  line-height: 1.6;
+  margin-bottom: $space-lg;
+  margin-top: $space-md;
+}
+
+.project-card__results {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.project-card__result {
+  font-size: $font-size-sm;
+  color: $color-success;
+  position: relative;
+  padding-left: $space-lg;
+
+  &::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: $color-accent;
+    font-weight: bold;
+  }
+}
+
+// Stats
 .portfolio-stats {
   padding: $space-4xl 0;
   background: $color-surface;
@@ -550,140 +501,117 @@ const testimonials = [
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: $space-2xl;
+  gap: $space-3xl;
   text-align: center;
 }
 
-.stat-item {
-  &__number {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    background: $gradient-text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: $space-sm;
-  }
-
-  &__label {
-    color: $color-text-light;
-    font-weight: 500;
-  }
+.stat-item__number {
+  font-size: $font-size-4xl;
+  font-weight: 800;
+  color: $color-accent;
+  margin-bottom: $space-sm;
 }
 
+.stat-item__label {
+  font-size: $font-size-lg;
+  font-weight: 600;
+  margin-bottom: $space-xs;
+}
+
+.stat-item__description {
+  color: $color-text-light;
+  font-size: $font-size-sm;
+}
+
+// Testimonials
 .portfolio-testimonials {
   padding: $space-4xl 0;
+  background: $color-background;
+}
 
-  .testimonials__header {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto $space-4xl;
-  }
+.portfolio-testimonials__title {
+  text-align: center;
+  font-size: $font-size-3xl;
+  font-weight: 700;
+  margin-bottom: $space-2xl;
+}
 
-  .testimonials__title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    margin-bottom: $space-lg;
-  }
-
-  .testimonials__description {
-    font-size: $font-size-lg;
-    color: $color-text-light;
-    line-height: 1.6;
-  }
-
-  .testimonials__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: $space-2xl;
-
-    @media (max-width: $breakpoint-mobile) {
-      grid-template-columns: 1fr;
-    }
-  }
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: $space-3xl;
 }
 
 .testimonial-card {
   background: $color-surface;
-  border-radius: $radius-2xl;
   padding: $space-2xl;
+  border-radius: $radius-2xl;
   border: 1px solid $color-border;
-  transition: all $transition-base;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadow-lg;
-    border-color: $color-accent;
-  }
-
-  &__quote {
-    margin-bottom: $space-lg;
-
-    svg {
-      stroke: $color-accent;
-    }
-  }
-
-  &__text {
-    font-size: $font-size-md;
-    line-height: 1.6;
-    color: $color-text-light;
-    margin-bottom: $space-xl;
-    font-style: italic;
-  }
-
-  &__author {
-    display: flex;
-    align-items: center;
-    gap: $space-md;
-  }
-
-  &__avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    overflow: hidden;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
-
-  &__name {
-    font-weight: 600;
-    margin-bottom: $space-xs;
-  }
-
-  &__title {
-    font-size: $font-size-sm;
-    color: $color-text-light;
-    margin: 0;
-  }
 }
 
+.testimonial-card__stars {
+  color: #fbbf24;
+  font-size: $font-size-lg;
+  margin-bottom: $space-md;
+}
+
+.testimonial-card__text {
+  color: $color-text-light;
+  line-height: 1.6;
+  margin-bottom: $space-xl;
+  font-style: italic;
+}
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.testimonial-card__avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-card__name {
+  font-weight: 600;
+  margin-bottom: $space-xs;
+}
+
+.testimonial-card__role {
+  color: $color-text-light;
+  font-size: $font-size-sm;
+}
+
+// Final CTA
 .portfolio-cta {
   padding: $space-4xl 0;
-  background: $gradient-surface;
+  background: $color-surface;
+}
+
+.portfolio-cta__content {
   text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
 
-  &__content {
-    max-width: 600px;
-    margin: 0 auto;
-  }
+.portfolio-cta__title {
+  font-size: $font-size-3xl;
+  font-weight: 700;
+  margin-bottom: $space-xl;
+}
 
-  &__title {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    margin-bottom: $space-lg;
-  }
+.portfolio-cta__description {
+  font-size: $font-size-xl;
+  color: $color-text-light;
+  margin-bottom: $space-3xl;
+  line-height: 1.6;
+}
 
-  &__description {
-    font-size: $font-size-lg;
-    color: $color-text-light;
-    line-height: 1.6;
-    margin-bottom: $space-xl;
-  }
+.btn--large {
+  padding: $space-lg $space-3xl;
+  font-size: $font-size-lg;
 }
 </style> 

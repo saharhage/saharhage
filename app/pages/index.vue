@@ -186,8 +186,8 @@
       <div class="container">
         <div class="portfolio-preview__header">
           <h2 class="portfolio-preview__title">
-            Projects That Drive
-            <span class="gradient-text">Real Results</span>
+            Featured Projects That
+            <span class="gradient-text">Drive Results</span>
           </h2>
           <p class="portfolio-preview__subtitle">
             Every project tells a story of transformation, growth, and success
@@ -197,24 +197,11 @@
         <div class="portfolio-grid">
           <div
             class="portfolio-card"
-            v-for="project in featuredProjects"
+            v-for="project in homepageProjects"
             :key="project.id"
           >
             <div class="portfolio-card__image">
-              <div class="portfolio-card__placeholder">
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                  <circle cx="9" cy="9" r="2" />
-                  <path d="M21 15l-3.086-3.086a2 2 0 00-2.828 0L6 21" />
-                </svg>
-              </div>
+              <img :src="project.image" :alt="project.title" />
             </div>
             <div class="portfolio-card__content">
               <h3 class="portfolio-card__title">{{ project.title }}</h3>
@@ -223,13 +210,19 @@
               </p>
               <div class="portfolio-card__tags">
                 <span
-                  v-for="tag in project.tags"
-                  :key="tag"
+                  v-for="tech in project.technologies"
+                  :key="tech"
                   class="portfolio-card__tag"
                 >
-                  {{ tag }}
+                  {{ tech }}
                 </span>
               </div>
+              <!-- <div class="portfolio-card__meta">
+                <span class="portfolio-card__category">{{
+                  project.category
+                }}</span>
+                <span class="portfolio-card__year">{{ project.year }}</span>
+              </div> -->
             </div>
           </div>
         </div>
@@ -322,30 +315,16 @@ const services = ref([
   },
 ]);
 
-// Featured projects data
-const featuredProjects = ref([
-  {
-    id: 1,
-    title: "Hydroshield Arabia",
-    description:
-      "Landing page for a UAE trade company, engineered for credibility and international trust.",
-    tags: ["Landing Page", "B2B", "Conversion"],
-  },
-  {
-    id: 2,
-    title: "Mooodify App",
-    description:
-      "Storytelling-driven website for emotional wellness app, connecting with young audiences.",
-    tags: ["SaaS Website", "Mobile App", "Storytelling"],
-  },
-  {
-    id: 3,
-    title: "Bayté Azka",
-    description:
-      "Shopify store with strategic CTA placement and trust signals for maximum conversions.",
-    tags: ["E-commerce", "Shopify", "Optimization"],
-  },
-]);
+// Import projects composable
+const { allProjects } = useProjects();
+
+// Get only the 3 specific projects for homepage
+const homepageProjects = computed(() => {
+  const projectTitles = ["Mooodify", "Bayté Azka", "HydroShield Arabia"];
+  return allProjects.value.filter((project) =>
+    projectTitles.includes(project.title)
+  );
+});
 
 const { openCalendlyPopup } = useCalendly();
 
@@ -1130,9 +1109,19 @@ const initScrollProgress = () => {
 
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: $space-2xl;
+  grid-template-columns: 1fr;
+  gap: $space-xl;
   margin-bottom: $space-4xl;
+
+  @media (min-width: $breakpoint-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-2xl;
+  }
+
+  @media (min-width: $breakpoint-desktop) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-2xl;
+  }
 }
 
 .portfolio-card {
@@ -1152,18 +1141,26 @@ const initScrollProgress = () => {
   height: 200px;
   background: $color-surface;
   position: relative;
-}
+  overflow: hidden;
 
-.portfolio-card__placeholder {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: $color-text-lighter;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-base;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
 }
 
 .portfolio-card__content {
-  padding: $space-2xl;
+  padding: $space-lg;
+
+  @media (min-width: $breakpoint-tablet) {
+    padding: $space-2xl;
+  }
 }
 
 .portfolio-card__title {
@@ -1188,6 +1185,30 @@ const initScrollProgress = () => {
   color: $color-text-light;
   padding: $space-xs $space-md;
   border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: 500;
+}
+
+.portfolio-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $space-lg;
+  padding-top: $space-lg;
+  border-top: 1px solid $color-border;
+}
+
+.portfolio-card__category {
+  background: $gradient-primary;
+  color: $color-background;
+  padding: $space-xs $space-md;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: 600;
+}
+
+.portfolio-card__year {
+  color: $color-text-lighter;
   font-size: $font-size-sm;
   font-weight: 500;
 }

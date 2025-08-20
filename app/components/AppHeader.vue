@@ -197,22 +197,56 @@ onUnmounted(() => {
     display: flex;
     position: fixed;
     top: 0;
-    left: 0;
+    left: -15px;
     right: 0;
     bottom: 0;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: rgba(15, 23, 42, 0.98);
+    background: rgba(18, 18, 18, 0.98);
     backdrop-filter: blur(20px);
     z-index: $z-modal;
-    gap: $space-3xl;
-    padding: $space-2xl;
+    gap: $space-2xl;
+    padding: $space-4xl $space-2xl;
+    height: 100vh;
+    min-width: 100vw;
+
+    .nav__item {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideInUp 0.5s ease forwards;
+
+      &:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      &:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      &:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      &:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+    }
 
     .nav__link {
       font-size: $font-size-2xl;
       font-weight: $font-weight-semibold;
       text-align: center;
+      color: $color-primary;
+      padding: $space-md $space-lg;
+      border-radius: $radius-lg;
+      transition: all $transition-base;
+
+      &:hover {
+        background: rgba(239, 195, 202, 0.1);
+        color: $color-accent;
+        transform: translateY(-2px);
+      }
     }
   }
 }
@@ -266,8 +300,8 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  width: 24px;
-  height: 18px;
+  width: 28px;
+  height: 22px;
   background: transparent;
   border: none;
   cursor: pointer;
@@ -280,15 +314,16 @@ onUnmounted(() => {
 
   span {
     width: 100%;
-    height: 2px;
-    background: $color-text;
+    height: 3px;
+    background: $color-primary;
     transition: all $transition-base;
     transform-origin: center;
+    border-radius: 2px;
   }
 
   &--active {
     span:nth-child(1) {
-      transform: rotate(45deg) translate(5px, 5px);
+      transform: rotate(45deg) translate(6px, 6px);
     }
 
     span:nth-child(2) {
@@ -296,7 +331,7 @@ onUnmounted(() => {
     }
 
     span:nth-child(3) {
-      transform: rotate(-45deg) translate(7px, -6px);
+      transform: rotate(-45deg) translate(6px, -6px);
     }
   }
 }
@@ -307,15 +342,28 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.7);
   opacity: 0;
   visibility: hidden;
   transition: all $transition-base;
   z-index: $z-modal - 1;
+  backdrop-filter: blur(5px);
 
   &--active {
     opacity: 1;
     visibility: visible;
+  }
+}
+
+// Mobile menu animations
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 </style> 
