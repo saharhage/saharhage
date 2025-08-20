@@ -135,15 +135,16 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   z-index: $z-fixed;
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(18, 18, 18, 0.85);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(71, 85, 105, 0.3);
   transition: all $transition-base;
+  max-width: 100vw;
 
   &--scrolled {
-    background: rgba(15, 23, 42, 0.95);
+    // background: rgba(15, 23, 42, 0.95);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    border-bottom: 1px solid rgba(239, 195, 202, 0.3);
   }
 }
 
@@ -157,10 +158,13 @@ onUnmounted(() => {
 
 .logo {
   &__image {
-    height: 60px;
-    padding-top: 10px;
+    height: 50px;
     width: auto;
     transition: all $transition-base;
+
+    @media (min-width: $breakpoint-tablet) {
+      height: 60px;
+    }
 
     &:hover {
       transform: scale(1.05);
@@ -169,8 +173,12 @@ onUnmounted(() => {
 
   &__text {
     font-family: $font-family-display;
-    font-size: $font-size-2xl;
+    font-size: $font-size-xl;
     font-weight: 700;
+
+    @media (min-width: $breakpoint-tablet) {
+      font-size: $font-size-2xl;
+    }
   }
 }
 
@@ -194,9 +202,18 @@ onUnmounted(() => {
     bottom: 0;
     flex-direction: column;
     justify-content: center;
-    background: $color-background;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
     z-index: $z-modal;
     gap: $space-3xl;
+    padding: $space-2xl;
+
+    .nav__link {
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-semibold;
+      text-align: center;
+    }
   }
 }
 
@@ -230,8 +247,18 @@ onUnmounted(() => {
 .nav__cta {
   display: none;
 
-  @media (min-width: $breakpoint-desktop) {
+  @media (min-width: $breakpoint-tablet) {
     display: block;
+  }
+
+  .btn {
+    padding: $space-sm $space-lg;
+    font-size: $font-size-sm;
+
+    @media (min-width: $breakpoint-desktop) {
+      padding: $space-md $space-xl;
+      font-size: $font-size-md;
+    }
   }
 }
 

@@ -20,17 +20,10 @@
             <div class="profile-card">
               <div class="profile-card__image">
                 <div class="profile-placeholder">
-                  <svg
-                    width="60"
-                    height="60"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
+                  <img
+                    src="~/assets/images/sahar-avatar.png"
+                    alt="Sahar Hage"
+                  />
                 </div>
               </div>
               <div class="profile-card__content">
@@ -535,6 +528,12 @@ onMounted(() => {
   justify-content: center;
   margin: 0 auto;
   color: $color-text-lighter;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
 }
 
 .profile-card__name {

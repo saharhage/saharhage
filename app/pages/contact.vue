@@ -41,8 +41,8 @@
               Drop me a line and let's discuss your project. I usually respond
               within 24 hours.
             </p>
-            <a href="mailto:sahar@saharhage.com" class="contact-method__info">
-              sahar@saharhage.com
+            <a href="mailto:hello@saharhage.com" class="contact-method__info">
+              hello@saharhage.com
             </a>
           </div>
 
@@ -160,7 +160,7 @@
                   v-model="form.phone"
                   type="tel"
                   class="form-input"
-                  placeholder="+1 (555) 123-4567"
+                  placeholder="+961 70 111 111"
                 />
               </div>
             </div>

@@ -14,7 +14,7 @@
               I help ambitious businesses, innovative startups, and visionary
               creators transform their boldest ideas into
               <strong>scalable digital experiences</strong> that don't just look
-              extraordinary — they
+              extraordinary - they
               <strong>sell, engage, and drive exponential growth</strong>.
             </p>
             <div class="hero__cta">
@@ -81,7 +81,7 @@
       <div class="container">
         <div class="about-preview__content">
           <div class="about-preview__image">
-            <img src="~/assets/images/saharpic.png" alt="About Preview" />
+            <img src="~/assets/images/saharpic-nobg.png" alt="About Preview" />
           </div>
           <div class="about-preview__text">
             <h2 class="about-preview__title">
@@ -89,12 +89,12 @@
               <span class="gradient-text">Entrepreneur's Mindset</span>
             </h2>
             <p class="about-preview__description">
-              I'm <strong>Sahar</strong> — a developer who thinks like a founder
+              I'm <strong>Sahar</strong> - a developer who thinks like a founder
               and builds like an artist.
             </p>
             <p>
-              Because I've launched my own ventures — from micro-SaaS platforms
-              to e-commerce empires — I understand what truly drives business
+              Because I've launched my own ventures - from micro-SaaS platforms
+              to e-commerce empires - I understand what truly drives business
               success:
               <strong
                 >strategic thinking, conversion psychology, rapid iteration, and
@@ -378,7 +378,7 @@ const createFloatingElements = () => {
       position: absolute;
       width: ${Math.random() * 6 + 3}px;
       height: ${Math.random() * 6 + 3}px;
-      background: rgba(139, 92, 246, ${Math.random() * 0.4 + 0.1});
+      background: rgba(239, 195, 202, ${Math.random() * 0.4 + 0.1});
       border-radius: 50%;
       left: ${Math.random() * 100}%;
       top: ${Math.random() * 100}%;
@@ -604,7 +604,7 @@ const initScrollProgress = () => {
     left: 0;
     width: 0%;
     height: 4px;
-    background: linear-gradient(90deg, #8b5cf6, #a78bfa, #c4b5fd);
+    background: linear-gradient(90deg, #efc3ca, #ffc1e3, #c4b5fd);
     z-index: 9999;
     box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
   `;
@@ -676,11 +676,16 @@ const initScrollProgress = () => {
 }
 
 .hero__subtitle {
-  font-size: $font-size-xl;
+  font-size: $font-size-lg;
   color: $color-text-light;
   line-height: 1.6;
-  margin-bottom: $space-3xl;
+  margin-bottom: $space-2xl;
   max-width: 90%;
+
+  @media (min-width: $breakpoint-tablet) {
+    font-size: $font-size-xl;
+    margin-bottom: $space-3xl;
+  }
 
   @media (max-width: $breakpoint-desktop) {
     max-width: 100%;
@@ -794,7 +799,7 @@ const initScrollProgress = () => {
 }
 
 .code-keyword {
-  color: #8b5cf6;
+  color: #efc3ca;
 }
 .code-variable {
   color: #06b6d4;
@@ -806,7 +811,7 @@ const initScrollProgress = () => {
   color: #f59e0b;
 }
 .code-number {
-  color: #8b5cf6;
+  color: #efc3ca;
 }
 .code-function {
   color: #ef4444;
@@ -820,19 +825,40 @@ const initScrollProgress = () => {
   background: $color-background;
 }
 
+.about-preview__image {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid $color-border;
+  img {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
 .about-preview__content {
   display: flex;
   align-items: center;
   width: 100%;
   justify-content: space-between;
+  flex-direction: column;
+  gap: $space-2xl;
 
-  @media (max-width: $breakpoint-desktop) {
-    flex-wrap: wrap;
+  @media (min-width: $breakpoint-desktop) {
+    flex-direction: row;
+    gap: $space-4xl;
   }
 }
 
 .about-preview__text {
-  width: 40%;
+  width: 100%;
+
+  @media (min-width: $breakpoint-desktop) {
+    width: 40%;
+  }
 }
 
 .about-preview__title {
@@ -840,8 +866,12 @@ const initScrollProgress = () => {
 }
 
 .about-preview__description {
-  font-size: $font-size-xl;
+  font-size: $font-size-lg;
   margin-bottom: $space-lg;
+
+  @media (min-width: $breakpoint-tablet) {
+    font-size: $font-size-xl;
+  }
 
   strong {
     color: $color-text;
@@ -915,24 +945,34 @@ const initScrollProgress = () => {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-  gap: $space-xl;
+  grid-template-columns: 1fr;
+  gap: $space-lg;
   margin-bottom: $space-2xl;
 
-  @media (max-width: $breakpoint-tablet) {
-    grid-template-columns: 1fr;
+  @media (min-width: $breakpoint-tablet) {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: $space-xl;
+  }
+
+  @media (min-width: $breakpoint-desktop) {
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: $space-2xl;
   }
 }
 
 .service-card {
   background: $color-surface;
-  padding: $space-xl;
-  border-radius: $radius-2xl;
+  padding: $space-lg;
+  border-radius: $radius-xl;
   border: 1px solid $color-border;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+
+  @media (min-width: $breakpoint-tablet) {
+    padding: $space-xl;
+    border-radius: $radius-2xl;
+  }
 
   &::before {
     content: "";
@@ -953,7 +993,7 @@ const initScrollProgress = () => {
   &:hover {
     transform: translateY(-12px);
     box-shadow: 0 32px 64px rgba(0, 0, 0, 0.3);
-    border-color: rgba(139, 92, 246, 0.3);
+    border-color: rgba(239, 195, 202, 0.3); // matches $color-accent
 
     &::before {
       left: 100%;
@@ -973,18 +1013,26 @@ const initScrollProgress = () => {
 }
 
 .service-card__icon {
-  width: 80px;
-  height: 80px;
+  width: 60px;
+  height: 60px;
   background: $gradient-primary;
-  border-radius: $radius-2xl;
+  border-radius: $radius-xl;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: $space-xl;
-  font-size: 2.5rem;
+  margin-bottom: $space-lg;
+  font-size: 2rem;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+  box-shadow: rgba(239, 195, 202, 0.3); // matches $color-accent
   position: relative;
+
+  @media (min-width: $breakpoint-tablet) {
+    width: 80px;
+    height: 80px;
+    border-radius: $radius-2xl;
+    margin-bottom: $space-xl;
+    font-size: 2.5rem;
+  }
 
   &::after {
     content: "";
@@ -1001,11 +1049,16 @@ const initScrollProgress = () => {
 }
 
 .service-card__title {
-  font-size: $font-size-2xl;
+  font-size: $font-size-xl;
   font-weight: $font-weight-bold;
-  margin-bottom: $space-lg;
+  margin-bottom: $space-md;
   color: $color-primary;
   font-family: $font-family-display;
+
+  @media (min-width: $breakpoint-tablet) {
+    font-size: $font-size-2xl;
+    margin-bottom: $space-lg;
+  }
 }
 
 .service-card__description {

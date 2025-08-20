@@ -87,8 +87,8 @@
           <div class="footer__contact-info">
             <p class="footer__contact-item">
               <span class="footer__contact-label">Email:</span>
-              <a href="mailto:sahar@saharhage.com" class="footer__contact-link">
-                sahar@saharhage.com
+              <a href="mailto:hello@saharhage.com" class="footer__contact-link">
+                hello@saharhage.com
               </a>
             </p>
             <p class="footer__contact-item">
@@ -153,9 +153,13 @@ const currentYear = computed(() => new Date().getFullYear());
 .footer__brand {
   h3 {
     font-family: $font-family-display;
-    font-size: $font-size-2xl;
+    font-size: $font-size-xl;
     font-weight: 700;
     margin-bottom: $space-md;
+
+    @media (min-width: $breakpoint-tablet) {
+      font-size: $font-size-2xl;
+    }
   }
 }
 
