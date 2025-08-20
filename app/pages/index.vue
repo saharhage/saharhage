@@ -49,7 +49,7 @@
               <div class="code-content">
                 <div class="code-line">
                   <span class="code-keyword">const</span>
-                  <span class="code-variable">business</span> = {
+                  <span class="code-variable"> business</span> = {
                 </div>
                 <div class="code-line code-indent">
                   <span class="code-property">vision</span>:
