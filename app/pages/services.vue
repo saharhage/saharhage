@@ -374,7 +374,7 @@ const faqs = [
       90deg,
       transparent,
       transparent 98px,
-      rgba(139, 92, 246, 0.03) 100px
+      rgba(239, 195, 202, 0.03) 100px
     );
     pointer-events: none;
   }
@@ -480,7 +480,7 @@ const faqs = [
 
   &__result {
     padding: $space-md;
-    background: rgba(139, 92, 246, 0.1);
+    background: rgba(239, 195, 202, 0.1);
     border-left: 3px solid $color-accent;
     border-radius: $radius-md;
     font-style: italic;

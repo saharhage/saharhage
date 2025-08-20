@@ -456,7 +456,7 @@ const faqs = [
       90deg,
       transparent,
       transparent 98px,
-      rgba(139, 92, 246, 0.03) 100px
+      rgba(239, 195, 202, 0.03) 100px
     );
     pointer-events: none;
   }
@@ -628,7 +628,7 @@ const faqs = [
   &:focus {
     outline: none;
     border-color: $color-accent;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 0 3px rgba(239, 195, 202, 0.1);
   }
 
   &::placeholder {

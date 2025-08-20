@@ -604,9 +604,9 @@ const initScrollProgress = () => {
     left: 0;
     width: 0%;
     height: 4px;
-    background: linear-gradient(90deg, #efc3ca, #ffc1e3, #c4b5fd);
+         background: linear-gradient(90deg, #efc3ca, #ffc1e3, #daabb5);
     z-index: 9999;
-    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 2px 10px rgba(239, 195, 202, 0.3);
   `;
   document.body.appendChild(progressBar);
 
@@ -650,7 +650,7 @@ const initScrollProgress = () => {
       90deg,
       transparent,
       transparent 98px,
-      rgba(139, 92, 246, 0.03) 100px
+      rgba(239, 195, 202, 0.03) 100px
     );
     pointer-events: none;
   }
@@ -738,7 +738,7 @@ const initScrollProgress = () => {
     background: linear-gradient(
       45deg,
       transparent 30%,
-      rgba(139, 92, 246, 0.1) 50%,
+      rgba(239, 195, 202, 0.1) 50%,
       transparent 70%
     );
     pointer-events: none;
@@ -984,7 +984,7 @@ const initScrollProgress = () => {
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(139, 92, 246, 0.05),
+      rgba(239, 195, 202, 0.05),
       transparent
     );
     transition: left 0.6s;
@@ -1093,7 +1093,7 @@ const initScrollProgress = () => {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(139, 92, 246, 0.1);
+      background: rgba(239, 195, 202, 0.1);
       border-radius: $radius-sm;
     }
 

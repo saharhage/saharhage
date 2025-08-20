@@ -371,7 +371,7 @@ const testimonials = [
       90deg,
       transparent,
       transparent 98px,
-      rgba(139, 92, 246, 0.03) 100px
+      rgba(239, 195, 202, 0.03) 100px
     );
     pointer-events: none;
   }
@@ -489,8 +489,8 @@ const testimonials = [
     bottom: 0;
     background: linear-gradient(
       135deg,
-      rgba(139, 92, 246, 0.9) 0%,
-      rgba(124, 58, 237, 0.9) 100%
+      rgba(239, 195, 202, 0.9) 0%,
+      rgba(218, 171, 181, 0.9) 100%
     );
     opacity: 0;
     transition: opacity $transition-base;
