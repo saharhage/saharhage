@@ -1,5 +1,17 @@
 // nuxt.config.ts
 export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  
+  modules: [
+    '@nuxt/fonts',
+    '@vueuse/nuxt'
+  ],
+
+  css: [
+    '~/assets/scss/main.scss'
+  ],
+
   app: {
     head: {
       title: 'Sahar Hage - Full-Stack Developer & Digital Architect',
@@ -33,5 +45,14 @@ export default defineNuxtConfig({
       ],
       script: [{ src: 'https://assets.calendly.com/assets/external/widget.js', async: true }]
     }
+  },
+  vite: {
+  css: {
+    preprocessorOptions: {
+      scss: {
+        additionalData: `@import "@/assets/scss/variables.scss";`
+      }
+    }
+  }
   }
 })
