@@ -7,7 +7,6 @@
           <div class="footer__logo">
             <img
               src="~/assets/images/logo.png"
-              alt="Sahar Hage"
               class="footer__logo-image"
               @error="showTextLogo = true"
               v-if="!showTextLogo"
@@ -16,7 +15,6 @@
               >Sahar Hage</span
             >
           </div>
-          <h3 class="gradient-text mb-md">Sahar Hage</h3>
           <p class="footer__description">
             Building digital experiences that convert visitors into customers
             and ideas into profitable businesses.
