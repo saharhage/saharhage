@@ -402,20 +402,37 @@ const submitForm = async () => {
   submitMessage.value = null;
 
   try {
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    // Send form data to API
+    const response = await $fetch("/api/contact", {
+      method: "POST",
+      body: form,
+    });
 
-    submitMessage.value = {
-      type: "success",
-      text: "Thank you! Your message has been sent successfully. I'll get back to you within 24 hours.",
-    };
+    if (response.success) {
+      submitMessage.value = {
+        type: "success",
+        text: "Thank you! Your message has been sent successfully. I'll get back to you within 24 hours.",
+      };
 
-    // Reset form
-    Object.keys(form).forEach((key) => (form[key] = ""));
+      // Reset form
+      Object.keys(form).forEach((key) => (form[key] = ""));
+    } else {
+      throw new Error(response.message);
+    }
   } catch (error) {
+    console.error("Form submission error:", error);
+
+    let errorMessage =
+      "Sorry, there was an error sending your message. Please try again or email me directly.";
+
+    // Try to get more specific error message from API response
+    if (error.data && error.data.message) {
+      errorMessage = error.data.message;
+    }
+
     submitMessage.value = {
       type: "error",
-      text: "Sorry, there was an error sending your message. Please try again or email me directly.",
+      text: errorMessage,
     };
   } finally {
     isSubmitting.value = false;
