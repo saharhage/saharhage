@@ -9,7 +9,7 @@
             <span class="gradient-text">(and How It Helps You Win)</span>
           </h1>
           <p class="services-hero__description">
-            I don't just build websites and apps — I craft digital experiences
+            I don't just build websites and apps - I craft digital experiences
             that convert visitors into customers, ideas into profitable
             products, and businesses into market leaders.
           </p>
