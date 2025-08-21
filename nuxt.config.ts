@@ -5,8 +5,18 @@ export default defineNuxtConfig({
   
   modules: [
     '@nuxt/fonts',
-    '@vueuse/nuxt'
+    '@vueuse/nuxt',
+    '@nuxtjs/gtm'
   ],
+
+  gtm: {
+    id: 'GTM-TZG322RZ',      // your container ID
+    enabled: true,           // can also tie to runtime env
+    defer: false,            // load as soon as possible
+    compatibility: true,     // SSR-friendly
+    layer: 'dataLayer',      // default
+    pageTracking: true       // auto pageview events on route change
+  },
 
   css: [
     '~/assets/scss/main.scss'
