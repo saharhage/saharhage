@@ -293,29 +293,29 @@ export const useProjects = () => {
       ],
     },
 
-    {
-      id: 10,
-      title: "Smart Space",
-      description:
-        "Custom WordPress for a smart solutions company - functional, responsive, and business-first.",
-      longDescription:
-        "Built around clarity and device reliability; trims fluff, emphasizes value and services.",
-      image: "/images/projects/smartspace.jpg",
-      technologies: ["WordPress"],
-      category: "Landing Page",
-      featured: false,
-      liveUrl: "https://smartspace.com.au/",
-      githubUrl: "",
-      year: 2023,
-      status: "completed",
-      client: "Smart Space",
-      duration: "1–2 weeks",
-      results: [
-        "Responsive templates",
-        "Customized layouts and menu bar",
-        "Better contact funnel",
-      ],
-    },
+    // {
+    //   id: 10,
+    //   title: "Smart Space",
+    //   description:
+    //     "Custom WordPress for a smart solutions company - functional, responsive, and business-first.",
+    //   longDescription:
+    //     "Built around clarity and device reliability; trims fluff, emphasizes value and services.",
+    //   image: "/images/projects/smartspace.jpg",
+    //   technologies: ["WordPress"],
+    //   category: "Landing Page",
+    //   featured: false,
+    //   liveUrl: "https://smartspace.com.au/",
+    //   githubUrl: "",
+    //   year: 2023,
+    //   status: "completed",
+    //   client: "Smart Space",
+    //   duration: "1–2 weeks",
+    //   results: [
+    //     "Responsive templates",
+    //     "Customized layouts and menu bar",
+    //     "Better contact funnel",
+    //   ],
+    // },
     {
       id: 9,
       title: "Gino Pro Training",
