@@ -130,8 +130,8 @@
                 class="testimonial-card__avatar"
               /> -->
               <div class="testimonial-card__info">
-                <!-- <div class="testimonial-card__name">{{ testimonial.name }}</div> -->
-                <!-- <div class="testimonial-card__role">{{ testimonial.role }}</div> -->
+                <div class="testimonial-card__name">{{ testimonial.name }}</div>
+                <div class="testimonial-card__role">{{ testimonial.role }}</div>
               </div>
             </div>
           </div>
@@ -230,35 +230,36 @@ const stats = computed(() => [
 const testimonials = [
   {
     id: 1,
-    name: "Ahmed Al-Rashid",
-    role: "CEO, HydroShield Arabia",
+    name: "Sara",
+    role: "Co-Founder | MadMindz",
     content:
-      "Sahar delivered exactly what we needed - a professional website that immediately built trust with our international clients. The results speak for themselves.",
+      "At Madmindz marketing agency, we’ve had the pleasure of working with Sahar on multiple website development projects, and she consistently exceeds expectations. She is highly responsive, detail-oriented, and solution-driven - no challenge ever stands in her way. Sahar always meets deadlines, implements changes efficiently, and ensures a smooth and professional process from start to finish. Her reliability, punctuality, and technical expertise make her an invaluable partner for our agency.",
     avatar: "/images/testimonials/ahmed.jpg",
     rating: 5,
   },
   {
     id: 2,
-    name: "Sarah Mitchell",
-    role: "Founder, Mooodify",
+    name: "Jim T.",
+    role: "Co-Founder | Bango Cart",
     content:
-      "Working with Sahar was incredible. She understood our vision perfectly and created a website that truly connects with our audience. Our app downloads increased significantly!",
+      "Working with Sahar was a great experience. She delivered on everything we agreed on, and in a timely manner. Her work is professional and she's always willing to adapt to new ideas. Even after completion of my website, she's ready to help with any questions that may arise. Overall a great web designer with a high skill level and I would definitely recommend her, just like I have already done.",
     avatar: "/images/testimonials/sarah.jpg",
     rating: 5,
   },
   {
     id: 3,
-    name: "Maria Gonzalez",
-    role: "Marketing Director, MadMindz",
+    name: "Lujain T.",
+    role: "Founder & CEO | Marra",
     content:
-      "Sahar's technical expertise and business understanding made all the difference. She built us a platform that scales beautifully and users love.",
+      "Sahar has been incredible to work with! Super reliable, creative, and always gets things done. She did an outstanding job uplifting one of my clients website and I can’t wait to keep working with her on future projects.",
     avatar: "/images/testimonials/maria.jpg",
     rating: 5,
   },
   {
     id: 4,
-    name: "John Doe",
-    role: "CEO, Company Name",
+    name: "Charbel M.",
+    role: "Founder & CEO | Rude Studios",
+    rating: 5,
     content:
       "I've been looking for a developer for a while and im glad sahar ended up doing my web, she’s flexible, understanding and knows exactly what you need and gets the job done.",
   },
@@ -547,6 +548,9 @@ const testimonials = [
   padding: $space-2xl;
   border-radius: $radius-2xl;
   border: 1px solid $color-border;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .testimonial-card__stars {
