@@ -492,13 +492,21 @@
           </div>
 
           <!-- Modal Content -->
-          <div class="project-modal__content">
-            <!-- Project Image - Sticky Left Side -->
-            <div class="project-modal__image-section">
-              <div
-                v-if="selectedProject && !selectedProject.confidential"
-                class="project-modal__image"
-              >
+          <div
+            :class="[
+              'project-modal__content',
+              {
+                'project-modal__content--full-width':
+                  selectedProject?.confidential,
+              },
+            ]"
+          >
+            <!-- Project Image - Sticky Left Side (only for non-confidential) -->
+            <div
+              v-if="selectedProject && !selectedProject.confidential"
+              class="project-modal__image-section"
+            >
+              <div class="project-modal__image">
                 <img
                   :src="selectedProject.image"
                   :alt="selectedProject.title"
@@ -506,7 +514,7 @@
               </div>
             </div>
 
-            <!-- Project Info - Scrollable Right Side -->
+            <!-- Project Info - Scrollable Right Side (or full width for confidential) -->
             <div class="project-modal__info">
               <div class="project-modal__tech-stack">
                 <div
@@ -1522,11 +1530,26 @@ const testimonials = [
   max-height: calc(90vh - 120px);
   min-height: 0; // Important for flex children to be scrollable
 
+  &--full-width {
+    // For confidential projects without images
+    .project-modal__info {
+      max-width: 800px; // Limit width for better readability
+      margin: 0 auto; // Center the content
+    }
+  }
+
   @media (max-width: $breakpoint-tablet) {
     flex-direction: column;
     gap: $space-2xl;
     padding: $space-2xl;
     overflow-y: auto;
+
+    &--full-width {
+      .project-modal__info {
+        max-width: none;
+        margin: 0;
+      }
+    }
   }
 }
 
