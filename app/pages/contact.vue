@@ -228,6 +228,7 @@
               <label for="budget" class="form-label">Project Budget</label>
               <select id="budget" name="budget" class="form-select">
                 <option value="">Select budget range</option>
+                <option value="2k-5k">$2000,$5,000</option>
                 <option value="5k-10k">$5,000 - $10,000</option>
                 <option value="10k-25k">$10,000 - $25,000</option>
                 <option value="25k-50k">$25,000 - $50,000</option>
