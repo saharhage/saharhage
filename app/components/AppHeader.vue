@@ -157,13 +157,14 @@ onUnmounted(() => {
 }
 
 .logo {
+  display: flex;
   &__image {
-    height: 50px;
-    width: auto;
+    width: 150px;
+    // width: auto;
     transition: all $transition-base;
 
     @media (min-width: $breakpoint-tablet) {
-      height: 60px;
+      // height: 60px;
     }
 
     &:hover {

@@ -81,7 +81,7 @@
       <div class="container">
         <div class="about-preview__content">
           <div class="about-preview__image">
-            <img src="~/assets/images/saharpic-nobg.png" alt="About Preview" />
+            <img src="~/assets/images/sahar-linkedin.png" alt="About Preview" />
           </div>
           <div class="about-preview__text">
             <h2 class="about-preview__title">

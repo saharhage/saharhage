@@ -119,8 +119,8 @@ const showTextLogo = ref(false);
     margin-bottom: $space-md;
 
     &-image {
-      height: 50px;
-      width: auto;
+      // height: 50px;
+      width: 150px;
       transition: all $transition-base;
 
       &:hover {
