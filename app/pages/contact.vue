@@ -136,45 +136,63 @@
             </p>
           </div>
 
-          <form @submit.prevent="submitForm" class="contact-form">
+          <div v-if="isSuccess" class="success-message">
+            <div class="success-icon">
+              <svg
+                width="64"
+                height="64"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h3>Message Sent Successfully!</h3>
+            <p>
+              Thank you for reaching out. I've received your message and will
+              get back to you within 24 hours.
+            </p>
+            <button @click="isSuccess = false" class="btn btn--primary">
+              Send Another Message
+            </button>
+          </div>
+
+          <form v-else @submit.prevent="submitForm" class="contact-form">
+            <!-- Web3Forms Access Key is handled in the script -->
+
             <div class="form-grid">
               <div class="form-group">
                 <label for="name" class="form-label">Full Name *</label>
                 <input
                   id="name"
-                  v-model="form.name"
+                  name="name"
                   type="text"
                   class="form-input"
-                  :class="{ 'form-input--error': errors.name }"
                   placeholder="Your full name"
                   required
                 />
-                <span v-if="errors.name" class="form-error">{{
-                  errors.name
-                }}</span>
               </div>
 
               <div class="form-group">
                 <label for="email" class="form-label">Email Address *</label>
                 <input
                   id="email"
-                  v-model="form.email"
+                  name="email"
                   type="email"
                   class="form-input"
-                  :class="{ 'form-input--error': errors.email }"
                   placeholder="your@email.com"
                   required
                 />
-                <span v-if="errors.email" class="form-error">{{
-                  errors.email
-                }}</span>
               </div>
 
               <div class="form-group">
                 <label for="company" class="form-label">Company</label>
                 <input
                   id="company"
-                  v-model="form.company"
+                  name="company"
                   type="text"
                   class="form-input"
                   placeholder="Your company name"
@@ -185,7 +203,7 @@
                 <label for="phone" class="form-label">Phone Number</label>
                 <input
                   id="phone"
-                  v-model="form.phone"
+                  name="phone"
                   type="tel"
                   class="form-input"
                   placeholder="+961 70 111 111"
@@ -195,13 +213,7 @@
 
             <div class="form-group">
               <label for="service" class="form-label">Service Needed *</label>
-              <select
-                id="service"
-                v-model="form.service"
-                class="form-select"
-                :class="{ 'form-input--error': errors.service }"
-                required
-              >
+              <select id="service" name="service" class="form-select" required>
                 <option value="">Select a service</option>
                 <option value="website">Custom Website</option>
                 <option value="ecommerce">E-Commerce Store</option>
@@ -210,14 +222,11 @@
                 <option value="optimization">Performance Optimization</option>
                 <option value="other">Other</option>
               </select>
-              <span v-if="errors.service" class="form-error">{{
-                errors.service
-              }}</span>
             </div>
 
             <div class="form-group">
               <label for="budget" class="form-label">Project Budget</label>
-              <select id="budget" v-model="form.budget" class="form-select">
+              <select id="budget" name="budget" class="form-select">
                 <option value="">Select budget range</option>
                 <option value="5k-10k">$5,000 - $10,000</option>
                 <option value="10k-25k">$10,000 - $25,000</option>
@@ -228,7 +237,7 @@
 
             <div class="form-group">
               <label for="timeline" class="form-label">Timeline</label>
-              <select id="timeline" v-model="form.timeline" class="form-select">
+              <select id="timeline" name="timeline" class="form-select">
                 <option value="">Select timeline</option>
                 <option value="asap">ASAP</option>
                 <option value="1-2months">1-2 months</option>
@@ -241,16 +250,12 @@
               <label for="message" class="form-label">Project Details *</label>
               <textarea
                 id="message"
-                v-model="form.message"
+                name="message"
                 class="form-textarea"
-                :class="{ 'form-input--error': errors.message }"
                 rows="6"
                 placeholder="Tell me about your project, goals, and any specific requirements..."
                 required
               ></textarea>
-              <span v-if="errors.message" class="form-error">{{
-                errors.message
-              }}</span>
             </div>
 
             <button
@@ -336,111 +341,48 @@ useHead({
 
 const activeFaq = ref(null);
 const isSubmitting = ref(false);
+const isSuccess = ref(false);
 const submitMessage = ref(null);
-
-const form = reactive({
-  name: "",
-  email: "",
-  company: "",
-  phone: "",
-  service: "",
-  budget: "",
-  timeline: "",
-  message: "",
-});
-
-const errors = reactive({
-  name: "",
-  email: "",
-  service: "",
-  message: "",
-});
 
 const toggleFaq = (index) => {
   activeFaq.value = activeFaq.value === index ? null : index;
 };
 
-const validateForm = () => {
-  // Reset errors
-  Object.keys(errors).forEach((key) => (errors[key] = ""));
-
-  let isValid = true;
-
-  if (!form.name.trim()) {
-    errors.name = "Name is required";
-    isValid = false;
-  }
-
-  if (!form.email.trim()) {
-    errors.email = "Email is required";
-    isValid = false;
-  } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-    errors.email = "Please enter a valid email";
-    isValid = false;
-  }
-
-  if (!form.service.trim()) {
-    errors.service = "Please select a service";
-    isValid = false;
-  }
-
-  if (!form.message.trim()) {
-    errors.message = "Please describe your project";
-    isValid = false;
-  } else if (form.message.trim().length < 20) {
-    errors.message = "Please provide more details about your project";
-    isValid = false;
-  }
-
-  return isValid;
-};
-
-const submitForm = async () => {
-  if (!validateForm()) return;
-
+const submitForm = async (event) => {
   isSubmitting.value = true;
   submitMessage.value = null;
 
   try {
-    // Send form data to API
-    const response = await $fetch("/api/contact", {
+    const formData = new FormData(event.target);
+    const name = formData.get("name") || "Website User";
+
+    formData.append("access_key", "a2e5b34c-08c0-4b05-aa45-06232918d6fc");
+    formData.append("from_name", name);
+    formData.append("subject", "Form Submission from Website");
+
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      body: form,
+      body: formData,
     });
 
-    if (response.success) {
-      submitMessage.value = {
-        type: "success",
-        text: "Thank you! Your message has been sent successfully. I'll get back to you within 24 hours.",
-      };
+    const data = await response.json();
 
-      // Reset form
-      Object.keys(form).forEach((key) => (form[key] = ""));
+    if (data.success) {
+      isSuccess.value = true;
+      // Scroll to top of form section
+      const formSection = document.querySelector(".contact-form-section");
+      if (formSection) formSection.scrollIntoView({ behavior: "smooth" });
     } else {
-      throw new Error(response.message);
+      throw new Error(data.message || "Submission failed");
     }
   } catch (error) {
     console.error("Form submission error:", error);
-
-    let errorMessage =
-      "Sorry, there was an error sending your message. Please try again or email me directly.";
-
-    // Try to get more specific error message from API response
-    if (error.data && error.data.message) {
-      errorMessage = error.data.message;
-    }
-
     submitMessage.value = {
       type: "error",
-      text: errorMessage,
+      text: "Sorry, there was an error sending your message. Please try again or email me directly.",
     };
   } finally {
     isSubmitting.value = false;
-
-    // Clear message after 5 seconds
-    setTimeout(() => {
-      submitMessage.value = null;
-    }, 5000);
   }
 };
 
@@ -651,6 +593,53 @@ const faqs = [
   border-radius: $radius-2xl;
   padding: $space-3xl;
   border: 1px solid $color-border;
+}
+
+.success-message {
+  text-align: center;
+  background: $color-background;
+  border-radius: $radius-2xl;
+  padding: $space-4xl $space-2xl;
+  border: 1px solid $color-success;
+  animation: fadeIn 0.5s ease-out;
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba($color-success, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto $space-xl;
+    color: $color-success;
+  }
+
+  h3 {
+    font-size: $font-size-2xl;
+    margin-bottom: $space-md;
+    color: $color-text;
+  }
+
+  p {
+    color: $color-text-light;
+    margin-bottom: $space-xl;
+    font-size: $font-size-lg;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .form-grid {
