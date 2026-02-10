@@ -14,7 +14,7 @@ export const useProjects = () => {
 
     try {
       const response = await $fetch(
-        "https://meaningful-art-5d6c04fcf7.strapiapp.com/api/public-projects?populate=*"
+        "https://meaningful-art-5d6c04fcf7.strapiapp.com/api/public-projects?populate=*&pagination[pageSize]=1000",
       );
 
       if (response?.data) {
@@ -90,7 +90,7 @@ export const useProjects = () => {
     // Filter by category
     if (selectedCategory.value !== "All") {
       projects = projects.filter(
-        (project) => project.category === selectedCategory.value
+        (project) => project.category === selectedCategory.value,
       );
     }
 
@@ -102,8 +102,8 @@ export const useProjects = () => {
           project.title.toLowerCase().includes(query) ||
           project.description.toLowerCase().includes(query) ||
           project.technologies.some((tech) =>
-            tech.toLowerCase().includes(query)
-          )
+            tech.toLowerCase().includes(query),
+          ),
       );
     }
 
@@ -127,7 +127,7 @@ export const useProjects = () => {
 
   // Get featured projects only
   const featuredProjects = computed(() =>
-    allProjects.value.filter((project) => project.featured)
+    allProjects.value.filter((project) => project.featured),
   );
 
   // Get project by ID
@@ -141,7 +141,7 @@ export const useProjects = () => {
       .filter(
         (project) =>
           project.id !== currentProject.id &&
-          project.category === currentProject.category
+          project.category === currentProject.category,
       )
       .slice(0, limit);
   };
@@ -149,7 +149,7 @@ export const useProjects = () => {
   // Get projects by technology
   const getProjectsByTechnology = (technology) => {
     return allProjects.value.filter((project) =>
-      project.technologies.includes(technology)
+      project.technologies.includes(technology),
     );
   };
 
