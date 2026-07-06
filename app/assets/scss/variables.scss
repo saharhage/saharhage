@@ -119,6 +119,8 @@ $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 $breakpoint-large: 1280px;
 $breakpoint-xlarge: 1536px;
+$breakpoint-xxlarge: 1920px; // Large desktops / 27" displays
+$breakpoint-ultrawide: 2560px; // 27" 1440p and larger
 
 // Z-index
 $z-dropdown: 1000;
@@ -143,6 +145,8 @@ $ease-linear: linear;
 
 // Container
 $container-max-width: 1200px;
+$container-max-width-lg: 1440px; // >= $breakpoint-xlarge
+$container-max-width-xl: 1600px; // >= $breakpoint-xxlarge
 $container-padding: $space-lg;
 
 // Grid

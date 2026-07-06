@@ -17,6 +17,21 @@ html {
   -moz-osx-font-smoothing: grayscale;
   max-width: 100vw;
   overflow-x: hidden;
+
+  // Scale the whole design up on large screens. All typography and spacing
+  // tokens are rem-based, so bumping the root font-size proportionally grows
+  // the entire layout instead of leaving it tiny on 27"+ displays.
+  @media (min-width: $breakpoint-xlarge) {
+    font-size: 17px;
+  }
+
+  @media (min-width: $breakpoint-xxlarge) {
+    font-size: 18px;
+  }
+
+  @media (min-width: $breakpoint-ultrawide) {
+    font-size: 20px;
+  }
 }
 
 body {
@@ -189,6 +204,16 @@ img {
 
   @media (max-width: $breakpoint-tablet) {
     padding: 0 $space-md;
+  }
+
+  // Let content breathe into the extra horizontal space on large displays
+  // rather than staying pinned to a narrow 1200px column.
+  @media (min-width: $breakpoint-xlarge) {
+    max-width: $container-max-width-lg;
+  }
+
+  @media (min-width: $breakpoint-xxlarge) {
+    max-width: $container-max-width-xl;
   }
 }
 
