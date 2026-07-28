@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,300..700&display=swap");
 @import "variables";
 
 // CSS Reset and Base Styles
@@ -215,6 +215,22 @@ img {
   @media (min-width: $breakpoint-xxlarge) {
     max-width: $container-max-width-xl;
   }
+
+  // 27" 1440p and up. Without this the container stalled at 1600px while the
+  // root font-size kept scaling, leaving ~480px dead space each side.
+  @media (min-width: $breakpoint-ultrawide) {
+    max-width: $container-max-width-2xl;
+  }
+}
+
+// Layout widens on large screens; text must not follow it. At 2000px wide with
+// a 20px root, an unconstrained paragraph runs past 150 characters per line -
+// measurably harder to read than a too-narrow column. Wide layout, narrow text.
+.prose,
+.section__intro,
+.section-intro,
+.lead {
+  max-width: $measure-prose;
 }
 
 // Sections
@@ -541,6 +557,26 @@ img {
   background: $color-accent-light;
 }
 
-.calendly-overlay {
-  background-color: rgba(31, 31, 31, 0.9);
+// cal.com embed modal backdrop
+.cal-embed-backdrop,
+[data-cal-namespace] {
+  --cal-brand: #efc3ca;
+}
+
+// Accessibility: honour the OS "reduce motion" setting. This site leans on
+// scroll animation, which can trigger nausea and migraine for people with
+// vestibular disorders. Content stays fully visible - only the movement stops.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }

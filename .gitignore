@@ -22,3 +22,7 @@ logs
 .env
 .env.*
 !.env.example
+_to_delete/
+
+# build/sync artifacts
+*.tgz

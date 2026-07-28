@@ -5,21 +5,20 @@
       <div class="container">
         <div class="hero__content">
           <div class="hero__text">
+            <p class="hero__kicker">Co-founder &amp; CEO, Sato Builds</p>
             <h1 class="hero__headline">
-              Websites, Apps &
-              <span class="gradient-text">Digital Products</span>
-              That Convert.
+              Software you won't have to
+              <span class="gradient-text">rebuild.</span>
             </h1>
             <p class="hero__subtitle">
-              I help ambitious businesses, innovative startups, and visionary
-              creators transform their boldest ideas into
-              <strong>scalable digital experiences</strong> that don't just look
-              extraordinary - they
-              <strong>sell, engage, and drive exponential growth</strong>.
+              I design and build products, then stay while they grow. Through Sato
+              Builds for founders, and directly for the marketing agencies whose
+              client work runs through me. Three of the companies happen to be
+              ours.
             </p>
             <div class="hero__cta">
-              <NuxtLink to="/contact" class="btn btn--primary hero__btn">
-                Book a Free Strategy Call
+              <NuxtLink to="/#ventures" class="btn btn--primary hero__btn">
+                See what I'm building
                 <svg
                   width="20"
                   height="20"
@@ -31,9 +30,14 @@
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </NuxtLink>
-              <NuxtLink to="/portfolio" class="btn btn--secondary">
-                View My Work
-              </NuxtLink>
+              <a
+                href="https://www.satobuilds.com"
+                target="_blank"
+                rel="noopener"
+                class="btn btn--secondary"
+              >
+                Work with Sato Builds
+              </a>
             </div>
           </div>
           <div class="hero__visual">
@@ -44,30 +48,25 @@
                   <span></span>
                   <span></span>
                 </div>
-                <span class="code-title">Digital Success</span>
+                <span class="code-title">thesis.js</span>
               </div>
               <div class="code-content">
                 <div class="code-line">
                   <span class="code-keyword">const</span>
-                  <span class="code-variable"> business</span> = {
+                  <span class="code-variable"> thesis</span> = [
                 </div>
                 <div class="code-line code-indent">
-                  <span class="code-property">vision</span>:
-                  <span class="code-string">"Revolutionary idea"</span>,
+                  <span class="code-string">"build it"</span>,
                 </div>
                 <div class="code-line code-indent">
-                  <span class="code-property">growth</span>:
-                  <span class="code-number">exponential</span>,
+                  <span class="code-string">"own it"</span>,
                 </div>
                 <div class="code-line code-indent">
-                  <span class="code-property">revenue</span>:
-                  <span class="code-function">maximize</span>()
+                  <span class="code-string">"stay with it"</span>
                 </div>
-                <div class="code-line">}</div>
+                <div class="code-line">]</div>
                 <div class="code-line">
-                  <span class="code-comment"
-                    >// Let's build the future together</span
-                  >
+                  <span class="code-comment">// applied 3x so far</span>
                 </div>
               </div>
             </div>
@@ -75,6 +74,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Ventures -->
+    <VenturesSection />
 
     <!-- About Preview -->
     <section class="about-preview section">
@@ -85,29 +87,20 @@
           </div>
           <div class="about-preview__text">
             <h2 class="about-preview__title">
-              I Build With an
-              <span class="gradient-text">Entrepreneur's Mindset</span>
+              Six years of other people's
+              <span class="gradient-text">products</span>
             </h2>
             <p class="about-preview__description">
-              I'm <strong>Sahar</strong> - a developer who thinks like a founder
-              and builds like an artist.
+              I'm <strong>Sahar</strong>. Before any of these companies existed,
+              I spent six years building other people's.
             </p>
             <p>
-              Because I've launched my own ventures - from micro-SaaS platforms
-              to e-commerce empires - I understand what truly drives business
-              success:
-              <strong
-                >strategic thinking, conversion psychology, rapid iteration, and
-                relentless execution</strong
-              >.
+              What I learned in that time didn't come from the work. It came
+              from what founders started saying in first meetings, once they'd
+              stopped being polite about it.
             </p>
-            <p>
-              When you partner with me, you're not just hiring someone to "make
-              it work." You're collaborating with someone who understands
-              business strategy as deeply as code architecture.
-            </p>
-            <NuxtLink to="/about" class="btn btn--secondary">
-              Discover My Journey
+          <NuxtLink to="/about" class="btn btn--secondary">
+              What they told me
               <svg
                 width="16"
                 height="16"
@@ -122,114 +115,61 @@
           </div>
           <div class="about-preview__stats">
             <div class="stat-card">
-              <div class="stat-card__number">6+</div>
-              <div class="stat-card__label">Years of Excellence</div>
+              <div class="stat-card__number">6</div>
+              <div class="stat-card__label">Years building</div>
             </div>
             <div class="stat-card">
               <div class="stat-card__number">50+</div>
-              <div class="stat-card__label">Projects Launched</div>
+              <div class="stat-card__label">Products shipped</div>
             </div>
             <div class="stat-card">
-              <div class="stat-card__number">∞</div>
-              <div class="stat-card__label">Possibilities Created</div>
+              <div class="stat-card__number">3</div>
+              <div class="stat-card__label">Companies co-founded</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Preview -->
-    <section class="services-preview section">
+    <!-- Ways in (teaser - detail lives on /services) -->
+    <section class="ways section">
       <div class="container">
-        <div class="services-preview__header">
-          <h2 class="services-preview__title">
-            What I Can Build
-            <span class="gradient-text">For You</span>
-          </h2>
-          <p class="services-preview__subtitle">
-            From concept to conversion, I create digital experiences that drive
-            real business results
-          </p>
-        </div>
-
-        <div class="services-grid">
-          <div
-            class="service-card"
-            v-for="service in services"
-            :key="service.id"
-          >
-            <div class="service-card__header">
-              <div class="service-card__icon">
-                {{ service.icon }}
-              </div>
-              <h3 class="service-card__title">{{ service.title }}</h3>
-            </div>
-            <p class="service-card__description">{{ service.description }}</p>
-            <!-- <ul class="service-card__features">
-              <li v-for="feature in service.features" :key="feature">
-                {{ feature }}
-              </li>
-            </ul> -->
+        <div class="ways__grid">
+          <div class="ways__item">
+            <p class="ways__label">If you're a founder</p>
+            <p class="ways__text">
+              Bring it to Sato Builds. We build it, then keep building it.
+            </p>
           </div>
-        </div>
-
-        <div class="services-preview__cta">
-          <NuxtLink to="/services" class="btn btn--primary">
-            Explore All Services
-          </NuxtLink>
+          <div class="ways__item">
+            <p class="ways__label">If you're an agency</p>
+            <p class="ways__text">
+              I'm the technical half. You keep the client, I take the build.
+            </p>
+          </div>
+          <div class="ways__item ways__item--cta">
+            <NuxtLink to="/services" class="btn btn--secondary">
+              How that works
+            </NuxtLink>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Portfolio Preview -->
-    <section class="portfolio-preview section">
+    <!-- Work (link out; the grid lives on /portfolio) -->
+    <section class="work-link section">
       <div class="container">
-        <div class="portfolio-preview__header">
-          <h2 class="portfolio-preview__title">
-            Featured Projects That
-            <span class="gradient-text">Drive Results</span>
-          </h2>
-          <p class="portfolio-preview__subtitle">
-            Every project tells a story of transformation, growth, and success
-          </p>
-        </div>
-
-        <div class="portfolio-grid">
-          <div
-            class="portfolio-card"
-            v-for="project in homepageProjects"
-            :key="project.id"
-          >
-            <div class="portfolio-card__image">
-              <img :src="project.image" :alt="project.title" />
-            </div>
-            <div class="portfolio-card__content">
-              <h3 class="portfolio-card__title">{{ project.title }}</h3>
-              <p class="portfolio-card__description">
-                {{ project.description }}
-              </p>
-              <div class="portfolio-card__tags">
-                <span
-                  v-for="tech in project.technologies"
-                  :key="tech"
-                  class="portfolio-card__tag"
-                >
-                  {{ tech }}
-                </span>
-              </div>
-              <!-- <div class="portfolio-card__meta">
-                <span class="portfolio-card__category">{{
-                  project.category
-                }}</span>
-                <span class="portfolio-card__year">{{ project.year }}</span>
-              </div> -->
-            </div>
+        <div class="work-link__inner">
+          <div>
+            <h2 class="work-link__title">Selected work</h2>
+            <p class="work-link__text">
+              Around fifty products across six years. The ones worth showing are
+              on the portfolio.
+            </p>
           </div>
-        </div>
-
-        <div class="portfolio-preview__cta">
           <NuxtLink to="/portfolio" class="btn btn--secondary">
-            View Complete Portfolio
+            See the work
           </NuxtLink>
         </div>
       </div>
@@ -240,16 +180,15 @@
       <div class="container">
         <div class="final-cta__content">
           <h2 class="final-cta__title">
-            Your Digital Success Story
-            <span class="gradient-text">Starts Here</span>
+            Building something you'll
+            <span class="gradient-text">still be running in three years?</span>
           </h2>
           <p class="final-cta__description">
-            Your website or app should be more than just "live." It should grow
-            your business, delight your users, and drive measurable results.
-            Let's make that vision reality.
+            That's the kind of work I take on. Through Sato Builds for
+            founders, directly for agencies who need a technical partner.
           </p>
           <NuxtLink to="/contact" class="btn btn--primary btn--large">
-            Book Your Free Strategy Session
+            Get in touch
           </NuxtLink>
         </div>
       </div>
@@ -269,66 +208,34 @@ if (process.client) {
 
 // Meta tags
 useHead({
-  title: "Sahar Hage - Full-Stack Developer & Digital Architect",
+  title: "Sahar Hage - Co-founder & CEO, Sato Builds",
   meta: [
     {
       name: "description",
       content:
-        "Websites, Apps & Digital Products That Convert. I help businesses transform ideas into scalable digital experiences that sell, engage, and drive growth.",
+        "Software you won't have to rebuild. I design and build products for founders and marketing agencies, and co-founded Sato Builds, Bayté Azka and treatd.",
     },
   ],
 });
 
 // Services data
-const services = ref([
-  {
-    id: 1,
-    title: "Custom Websites",
-    description:
-      "Sleek, responsive, animated sites that showcase your brand and drive conversions.",
-
-    icon: "🌐",
-  },
-  {
-    id: 2,
-    title: "E-Commerce Stores",
-    description:
-      "Shopify and custom builds engineered to sell, not just look pretty.",
-
-    icon: "🛒",
-  },
-  {
-    id: 3,
-    title: "SaaS Platforms",
-    description:
-      "From MVPs to scalable apps, built for rapid growth and validation.",
-
-    icon: "⚡",
-  },
-  {
-    id: 4,
-    title: "Mobile Applications",
-    description:
-      "Cross-platform apps that deliver smooth user experiences and drive engagement.",
-
-    icon: "📱",
-  },
-]);
 
 // Import projects composable
 const { allProjects } = useProjects();
 
 // Get only the 3 specific projects for homepage
-const homepageProjects = computed(() => {
-  const projectTitles = ["Mooodify", "Bayté Azka", "HydroShield Arabia"];
-  return allProjects.value.filter((project) =>
-    projectTitles.includes(project.title)
-  );
-});
 
 const { openCalendlyPopup } = useCalendly();
 
 onMounted(() => {
+  // Respect the OS reduce-motion setting: skip scroll animation entirely.
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
   if (process.client) {
     // Create floating background elements
     createFloatingElements();
@@ -436,7 +343,7 @@ const initScrollAnimations = () => {
 
   // Services cards cascade animation
   gsap.fromTo(
-    ".service-card",
+    ".partner-card",
     {
       y: 60,
       opacity: 0,
@@ -455,7 +362,7 @@ const initScrollAnimations = () => {
       },
       ease: "power3.out",
       scrollTrigger: {
-        trigger: ".services-preview",
+        trigger: ".partnership",
         start: "top 75%",
         end: "bottom 25%",
         toggleActions: "play none none reverse",
@@ -463,29 +370,6 @@ const initScrollAnimations = () => {
     }
   );
 
-  // Portfolio cards slide from sides
-  gsap.fromTo(
-    ".portfolio-card",
-    {
-      x: (i) => (i % 2 === 0 ? -80 : 80),
-      opacity: 0,
-      rotationY: (i) => (i % 2 === 0 ? -10 : 10),
-    },
-    {
-      x: 0,
-      opacity: 1,
-      rotationY: 0,
-      duration: 1.2,
-      stagger: 0.2,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: ".portfolio-preview",
-        start: "top 70%",
-        end: "bottom 30%",
-        toggleActions: "play none none reverse",
-      },
-    }
-  );
 
   // Stats counter animation
   gsap.fromTo(
@@ -546,19 +430,6 @@ const initParallaxEffects = () => {
     },
   });
 
-  // Service icons floating effect
-  gsap.to(".service-card__icon", {
-    y: (i) => -15 - i * 5,
-    rotation: (i) => (i % 2 === 0 ? 3 : -3),
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".services-preview",
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 2,
-    },
-  });
-
   // Floating particles parallax
   gsap.to(".floating-particle", {
     y: (i) => -50 - i * 10,
@@ -604,6 +475,68 @@ const initScrollProgress = () => {
 </script>
 
 <style lang="scss" scoped>
+.work-link {
+  background: $color-background;
+}
+
+.work-link__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2xl;
+  padding: $space-2xl 0;
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+
+  @media (max-width: $breakpoint-tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.work-link__title {
+  font-family: $font-family-display;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-normal;
+  margin-bottom: $space-sm;
+}
+
+.work-link__text {
+  color: $color-text-light;
+  max-width: 46ch;
+}
+
+.ways {
+  background: $color-surface;
+}
+
+.ways__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: $space-3xl;
+  align-items: center;
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+  }
+}
+
+.ways__label {
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $color-accent;
+  margin-bottom: $space-sm;
+}
+
+.ways__text {
+  font-size: $font-size-lg;
+  color: $color-text-light;
+  line-height: $line-height-relaxed;
+  max-width: 34ch;
+}
+
 // Hero Section
 .hero {
   min-height: 100vh;
@@ -652,6 +585,26 @@ const initScrollProgress = () => {
   font-size: clamp($font-size-4xl, 6vw, 4.5rem);
   line-height: 1.1;
   margin-bottom: $space-xl;
+}
+
+.hero__kicker {
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $color-text-lighter;
+  margin-bottom: $space-lg;
+}
+
+.hero__lede {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-medium;
+  color: $color-accent;
+  margin-bottom: $space-lg;
+  line-height: $line-height-snug;
+
+  @media (min-width: $breakpoint-xlarge) {
+    font-size: $font-size-3xl;
+  }
 }
 
 .hero__subtitle {
@@ -1087,135 +1040,21 @@ const initScrollProgress = () => {
 }
 
 // Portfolio Preview
-.portfolio-preview {
-  background: $color-background;
-}
 
-.portfolio-preview__header {
-  text-align: center;
-  margin-bottom: $space-4xl;
-}
 
-.portfolio-preview__title {
-  margin-bottom: $space-lg;
-}
 
-.portfolio-preview__subtitle {
-  font-size: $font-size-xl;
-  color: $color-text-light;
-  max-width: 600px;
-  margin: 0 auto;
-}
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-xl;
-  margin-bottom: $space-4xl;
 
-  @media (min-width: $breakpoint-tablet) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: $space-2xl;
-  }
 
-  @media (min-width: $breakpoint-desktop) {
-    grid-template-columns: repeat(3, 1fr);
-    gap: $space-2xl;
-  }
-}
 
-.portfolio-card {
-  background: $color-background;
-  border-radius: $radius-2xl;
-  overflow: hidden;
-  border: 1px solid $color-border;
-  transition: all $transition-base;
 
-  &:hover {
-    transform: translateY(-8px);
-    box-shadow: $shadow-xl;
-  }
-}
 
-.portfolio-card__image {
-  height: 200px;
-  background: $color-surface;
-  position: relative;
-  overflow: hidden;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform $transition-base;
-  }
 
-  &:hover img {
-    transform: scale(1.05);
-  }
-}
 
-.portfolio-card__content {
-  padding: $space-lg;
 
-  @media (min-width: $breakpoint-tablet) {
-    padding: $space-2xl;
-  }
-}
 
-.portfolio-card__title {
-  font-size: $font-size-xl;
-  margin-bottom: $space-md;
-}
 
-.portfolio-card__description {
-  color: $color-text-light;
-  margin-bottom: $space-lg;
-  line-height: 1.6;
-}
-
-.portfolio-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-sm;
-}
-
-.portfolio-card__tag {
-  background: $color-surface;
-  color: $color-text-light;
-  padding: $space-xs $space-md;
-  border-radius: $radius-full;
-  font-size: $font-size-sm;
-  font-weight: 500;
-}
-
-.portfolio-card__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: $space-lg;
-  padding-top: $space-lg;
-  border-top: 1px solid $color-border;
-}
-
-.portfolio-card__category {
-  background: $gradient-primary;
-  color: $color-background;
-  padding: $space-xs $space-md;
-  border-radius: $radius-full;
-  font-size: $font-size-sm;
-  font-weight: 600;
-}
-
-.portfolio-card__year {
-  color: $color-text-lighter;
-  font-size: $font-size-sm;
-  font-weight: 500;
-}
-
-.portfolio-preview__cta {
-  text-align: center;
-}
 
 // Final CTA
 .final-cta {
@@ -1278,11 +1117,10 @@ html {
   will-change: auto;
 }
 
-.service-card,
-.portfolio-card,
-.stat-card,
 .hero__headline,
-.hero__subtitle {
+.hero__kicker,
+.hero__subtitle,
+.stat-card {
   will-change: transform, opacity;
 }
 </style> 

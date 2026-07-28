@@ -5,12 +5,12 @@
       <div class="container">
         <div class="contact-hero__content">
           <h1 class="contact-hero__title">
-            Let's Build Something
-            <span class="gradient-text">That Converts</span>
+            Tell me what
+            <span class="gradient-text">you're building</span>
           </h1>
           <p class="contact-hero__description">
-            Your website or app is the engine of your business. Let's make sure
-            it's designed to grow, scale, and convert visitors into customers.
+            Half an idea is enough to start. I'll tell you what I'd do, roughly
+            what it takes, and whether it's a project or a partnership.
           </p>
         </div>
       </div>
@@ -38,8 +38,8 @@
             </div>
             <h3 class="contact-method__title">Email</h3>
             <p class="contact-method__description">
-              Drop me a line and let's discuss your project. I usually respond
-              within 24 hours.
+              Write to me directly. I read everything myself and usually reply
+              within a day.
             </p>
             <a href="mailto:hello@saharhage.com" class="contact-method__info">
               hello@saharhage.com
@@ -117,7 +117,7 @@
               goals.
             </p>
             <button @click="openCalendlyPopup" class="contact-method__cta">
-              Book Free Consultation
+              Book a call
             </button>
           </div>
         </div>
@@ -214,13 +214,13 @@
             <div class="form-group">
               <label for="service" class="form-label">Service Needed *</label>
               <select id="service" name="service" class="form-select" required>
-                <option value="">Select a service</option>
-                <option value="website">Custom Website</option>
-                <option value="ecommerce">E-Commerce Store</option>
-                <option value="saas">SaaS Platform</option>
-                <option value="mobile">Mobile App</option>
-                <option value="optimization">Performance Optimization</option>
-                <option value="other">Other</option>
+                <option value="">What do you need?</option>
+                <option value="new-build">A new product built</option>
+                <option value="existing">Work on something that exists</option>
+                <option value="rescue">Rescue a project someone left</option>
+                <option value="agency">Agency partnership</option>
+                <option value="ongoing">Ongoing technical partner</option>
+                <option value="other">Something else</option>
               </select>
             </div>
 
@@ -228,7 +228,7 @@
               <label for="budget" class="form-label">Project Budget</label>
               <select id="budget" name="budget" class="form-select">
                 <option value="">Select budget range</option>
-                <option value="2k-5k">$2000,$5,000</option>
+                <option value="2k-5k">$2,000 - $5,000</option>
                 <option value="5k-10k">$5,000 - $10,000</option>
                 <option value="10k-25k">$10,000 - $25,000</option>
                 <option value="25k-50k">$25,000 - $50,000</option>
@@ -272,44 +272,6 @@
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="contact-faq">
-      <div class="container">
-        <div class="contact-faq__header">
-          <h2 class="contact-faq__title">Common Questions</h2>
-          <p class="contact-faq__description">
-            Quick answers to help you get started.
-          </p>
-        </div>
-        <div class="faq-list">
-          <div
-            v-for="(faq, index) in faqs"
-            :key="index"
-            class="faq-item"
-            :class="{ 'faq-item--active': activeFaq === index }"
-            @click="toggleFaq(index)"
-          >
-            <div class="faq-item__question">
-              <h3>{{ faq.question }}</h3>
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </div>
-            <div class="faq-item__answer">
-              <p>{{ faq.answer }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Success/Error Messages -->
     <div
       v-if="submitMessage"
@@ -330,24 +292,19 @@ const { openCalendlyPopup } = useCalendly();
 
 // Meta tags
 useHead({
-  title: "Contact - Sahar Hage | Start Your Project Today",
+  title: "Get in touch - Sahar Hage",
   meta: [
     {
       name: "description",
       content:
-        "Ready to transform your business with a custom website, SaaS platform, or mobile app? Get in touch with Sahar Hage for a free consultation.",
+        "Get in touch with Sahar Hage, co-founder and CEO of Sato Builds and technical partner to marketing agencies.",
     },
   ],
 });
 
-const activeFaq = ref(null);
 const isSubmitting = ref(false);
 const isSuccess = ref(false);
 const submitMessage = ref(null);
-
-const toggleFaq = (index) => {
-  activeFaq.value = activeFaq.value === index ? null : index;
-};
 
 const submitForm = async (event) => {
   isSubmitting.value = true;
@@ -386,34 +343,6 @@ const submitForm = async (event) => {
     isSubmitting.value = false;
   }
 };
-
-const faqs = [
-  {
-    question: "How quickly can you start my project?",
-    answer:
-      "I typically start new projects within 1-2 weeks, depending on my current workload and your project requirements. During our consultation, I'll give you an exact timeline.",
-  },
-  {
-    question: "Do you offer ongoing support after launch?",
-    answer:
-      "Yes! I provide various support packages including maintenance, updates, feature additions, and performance monitoring. I believe in long-term partnerships with my clients.",
-  },
-  {
-    question: "What information do you need to provide a quote?",
-    answer:
-      "To provide an accurate quote, I need to understand your project goals, required features, timeline, and any design preferences. The more details you can share, the better I can tailor my proposal.",
-  },
-  {
-    question: "Do you work with international clients?",
-    answer:
-      "Absolutely! I work with clients worldwide and am experienced in remote collaboration. I accommodate different time zones and use modern communication tools to ensure smooth project delivery.",
-  },
-  {
-    question: "What's your payment structure?",
-    answer:
-      "I typically work with a 50% upfront payment and 50% upon completion for smaller projects. For larger projects, we can arrange milestone-based payments. All terms are discussed and agreed upon before starting.",
-  },
-];
 </script>
 
 <style lang="scss" scoped>

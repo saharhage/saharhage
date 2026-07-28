@@ -1,7 +1,7 @@
 // Typography
 $font-family-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
   Roboto, sans-serif;
-$font-family-display: "Playfair Display", Georgia, serif;
+$font-family-display: "Fraunces", "Playfair Display", Georgia, serif;
 
 $font-size-xs: 0.75rem; // 12px
 $font-size-sm: 0.875rem; // 14px
@@ -13,6 +13,8 @@ $font-size-3xl: 1.875rem; // 30px
 $font-size-4xl: 2.25rem; // 36px
 $font-size-5xl: 3rem; // 48px
 $font-size-6xl: 3.75rem; // 60px
+$font-size-7xl: 5rem; // 80px
+$font-size-8xl: 6.5rem; // 104px
 
 $font-weight-light: 300;
 $font-weight-normal: 400;
@@ -147,16 +149,12 @@ $ease-linear: linear;
 $container-max-width: 1200px;
 $container-max-width-lg: 1440px; // >= $breakpoint-xlarge
 $container-max-width-xl: 1600px; // >= $breakpoint-xxlarge
+$container-max-width-2xl: 2000px; // >= $breakpoint-ultrawide (27" 1440p+)
 $container-padding: $space-lg;
+
+// Reading measure - prose should never span the full container
+$measure-prose: 68ch;
 
 // Grid
 $grid-columns: 12;
 $grid-gap: $space-lg;
-
-// Z-index
-$z-dropdown: 1000;
-$z-sticky: 1020;
-$z-fixed: 1030;
-$z-modal: 1040;
-$z-popover: 1050;
-$z-tooltip: 1060;

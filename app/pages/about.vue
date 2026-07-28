@@ -6,14 +6,13 @@
         <div class="about-hero__content">
           <div class="about-hero__text">
             <h1 class="about-hero__title">
-              Developer. Entrepreneur.
-              <span class="gradient-text">Growth Partner</span>.
+              What founders told me
+              <span class="gradient-text">once they stopped being polite</span>.
             </h1>
             <p class="about-hero__subtitle">
-              I build digital experiences with two mindsets at once: the
-              precision of a developer who obsesses over code quality and
-              performance, and the vision of an entrepreneur who understands
-              what drives real business growth.
+              Sato Builds didn't start with a business plan. It started with a
+              sentence I kept hearing in first meetings, from people who had
+              already been burned.
             </p>
           </div>
           <div class="about-hero__image">
@@ -21,7 +20,7 @@
               <div class="profile-card__image">
                 <div class="profile-placeholder">
                   <img
-                    src="~/assets/images/sahar-avatar.png"
+                    src="~/assets/images/sahar-avatar.JPG"
                     alt="Sahar Hage"
                   />
                 </div>
@@ -29,7 +28,7 @@
               <div class="profile-card__content">
                 <h3 class="profile-card__name">Sahar Hage</h3>
                 <p class="profile-card__title">
-                  Full-Stack Developer & Digital Strategist
+                  Technical Co-founder & Partner
                 </p>
                 <div class="profile-card__location">
                   <svg
@@ -57,8 +56,8 @@
       <div class="container">
         <div class="story__content">
           <h2 class="story__title">
-            My Journey: From Code to
-            <span class="gradient-text">Business Impact</span>
+            From building for others to
+            <span class="gradient-text">building my own</span>
           </h2>
 
           <div class="story__timeline">
@@ -90,53 +89,86 @@
         <div class="philosophy__content">
           <div class="philosophy__text">
             <h2 class="philosophy__title">
-              Why I Build Different:
-              <span class="gradient-text">The Entrepreneur's Code</span>
+              "We don't trust developers
+              <span class="gradient-text">anymore."</span>
             </h2>
             <div class="philosophy__description">
               <p>
-                Most developers build what you ask for. I build what your
-                <strong>business actually needs</strong>.
+                For six years I was the person founders called when something
+                needed building. Around fifty products: storefronts, platforms,
+                apps, and a fair number of rescue jobs.
               </p>
               <p>
-                Having launched my own ventures — from micro-SaaS platforms
-                generating recurring revenue to e-commerce stores optimized for
-                conversion — I understand the real challenges you face:
+                Somewhere in year four I noticed the conversations had started
+                opening the same way. Not with what they wanted to build. With
+                what had already gone wrong.
               </p>
               <ul class="philosophy__list">
-                <li>Limited budgets that demand maximum ROI</li>
-                <li>Tight deadlines with zero room for error</li>
-                <li>The constant pressure to grow and scale</li>
-                <li>The need for systems that work today and tomorrow</li>
+                <li>The last agency left mid-build</li>
+                <li>The site broke after two months and nobody picked up</li>
+                <li>
+                  There's an app live right now that no one has supported in a
+                  year
+                </li>
               </ul>
               <p>
-                When you work with me, you're not just hiring a developer.
-                You're partnering with someone who thinks like a founder, codes
-                like an artist, and delivers like your success depends on it.
+                Eventually one of them said it plainly:
+                <strong>we don't trust developers anymore</strong>. Once I'd
+                heard it, I couldn't stop hearing it. It was underneath almost
+                every brief.
+              </p>
+              <p>
+                Here's the part that turned it into a company. Those same
+                founders trusted me. They trusted Tony. Someone would finish
+                describing being burned twice and then hand us the whole thing
+                without hesitating.
+              </p>
+              <p>
+                The trust hadn't gone anywhere. It just had nowhere to go. Every
+                founder had a person they trusted and no company they trusted,
+                and those were never the same thing.
+              </p>
+              <p>
+                So we built somewhere to put it. Sato Builds is Tony and me,
+                formalised. The same working relationship those founders already
+                had with us, made into something that can take on more of them
+                and still be there in month seven.
+              </p>
+              <p>
+                We've done it twice more since. Bayté Azka in 2024, a home
+                gadgets brand we run end to end. treatd this year, a booking
+                marketplace for Lebanese self-care. Building for ourselves keeps
+                us honest about what we ask clients to live with.
+              </p>
+              <p>
+                I still take client work. I just don't hand anything over and
+                disappear. I spent six years cleaning up after people who did.
               </p>
             </div>
           </div>
           <div class="philosophy__visual">
             <div class="mindset-cards">
               <div class="mindset-card">
-                <div class="mindset-card__icon">💡</div>
-                <h4 class="mindset-card__title">Strategic Thinking</h4>
+                <h4 class="mindset-card__title">We stay</h4>
                 <p class="mindset-card__description">
-                  Every line of code serves a business purpose
+                  The relationship is designed around month seven, not launch
+                  week.
                 </p>
               </div>
               <div class="mindset-card">
-                <div class="mindset-card__icon">🚀</div>
-                <h4 class="mindset-card__title">Growth Focused</h4>
+                <h4 class="mindset-card__title">You own everything</h4>
                 <p class="mindset-card__description">
-                  Built for scale, optimized for conversion
+                  Your code, your repositories, your accounts, your
+                  infrastructure. No hostage situations.
                 </p>
               </div>
               <div class="mindset-card">
-                <div class="mindset-card__icon">⚡</div>
-                <h4 class="mindset-card__title">Rapid Execution</h4>
+                <h4 class="mindset-card__title">
+                  Nothing gets thrown over a wall
+                </h4>
                 <p class="mindset-card__description">
-                  Fast delivery without compromising quality
+                  No handover document standing in for a person who understands
+                  the system.
                 </p>
               </div>
             </div>
@@ -237,7 +269,7 @@
           </h2>
           <p class="about-cta__description">
             Let's combine your vision with my experience to create digital
-            solutions that don't just work — they thrive.
+            solutions that don't just work, but keep working.
           </p>
           <div class="about-cta__buttons">
             <button @click="openCalendlyPopup" class="btn btn--primary">
@@ -267,12 +299,12 @@ if (process.client) {
 
 // Meta tags
 useHead({
-  title: "About - Sahar Hage | Developer & Entrepreneur",
+  title: "The story - Sahar Hage, Sato Builds",
   meta: [
     {
       name: "description",
       content:
-        "Developer, Entrepreneur, Growth Partner. I build digital experiences with strategic thinking and business acumen, turning code into conversion machines.",
+        "Technical co-founder of Sato Builds, Bayté Azka, and treatd. Six years building products for other founders, now building my own.",
     },
   ],
 });
@@ -282,37 +314,37 @@ const timeline = ref([
   {
     id: 1,
     year: "2019",
-    title: "The Journey Begins",
+    title: "Started building",
     description:
-      "Started my development journey with a passion for creating digital solutions that solve real problems. I started with a passion for creating digital solutions that solve real problems.",
+      "First development work. Learning the craft on other people's problems.",
   },
   {
     id: 2,
-    year: "2020",
-    title: "Entrepreneurial Spark",
+    year: "2022",
+    title: "Fifty products in",
     description:
-      "Began exploring entrepreneurship, studying business models, laying the foundation for future ventures, and testing multiple micro-saas",
+      "Freelance work at full pace: e-commerce, platforms, performance and conversion work. Enough volume to start seeing the same failure repeat.",
   },
   {
     id: 3,
-    year: "2022",
-    title: "Freelance Growth",
-    description:
-      "Gained momentum as a freelance developer, working on e-commerce and business websites while sharpening my skills in performance, SEO, and conversions.",
-  },
-  {
-    id: 4,
     year: "2024",
     title: "Bayté Azka",
     description:
-      "Co-founded Bayté Azka, an eCommerce brand for innovative kitchen and home gadgets, managing everything from development to marketing and paid ads.",
+      "Co-founded a DTC brand for smart home gadgets with Tony. Sourcing, storefront, paid acquisition, retention. All of it in-house.",
+  },
+  {
+    id: 4,
+    year: "2025",
+    title: "Sato Builds",
+    description:
+      "Co-founded the studio to be the long-term tech partner I kept watching clients not have. Build, then stay.",
   },
   {
     id: 5,
-    year: "2025",
-    title: "Expanding Horizons",
+    year: "2026",
+    title: "treatd",
     description:
-      "Dived deeper into entrepreneurship by developing multiple ventures, SaaS concepts, eCommerce stores, and digital products, expanding from client work into scalable businesses.",
+      "A two-sided self-care booking marketplace for Lebanon. Zero commission on bookings, because studios pay a flat subscription instead. Entering Beirut and Metn.",
   },
 ]);
 
@@ -366,31 +398,33 @@ const analyticsSkills = ref([
 const stats = ref([
   {
     id: 1,
-    number: "6+",
-    label: "Years of Excellence",
-    description: "Crafting digital experiences that convert",
+    number: "6",
+    label: "Years building",
+    description: "Shipping products since 2019",
   },
   {
     id: 2,
     number: "50+",
-    label: "Projects Delivered",
-    description: "From startups to established businesses",
+    label: "Products shipped",
+    description: "Storefronts, platforms, apps",
   },
   {
     id: 3,
-    number: "95%",
-    label: "Client Satisfaction",
-    description: "Long-term partnerships built on results",
-  },
-  {
-    id: 4,
-    number: "∞",
-    label: "Growth Potential",
-    description: "Every project designed for scalability",
+    number: "3",
+    label: "Companies co-founded",
+    description: "Sato Builds, Bayté Azka, treatd",
   },
 ]);
 
 onMounted(() => {
+  // Respect the OS reduce-motion setting: skip scroll animation entirely.
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
   if (process.client) {
     // Hero animations
     gsap.from(".about-hero__title", {

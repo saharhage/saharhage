@@ -4,14 +4,15 @@
     <section class="portfolio-hero">
       <div class="container">
         <div class="portfolio-hero__content">
+          <p class="portfolio-hero__kicker">Selected work</p>
           <h1 class="portfolio-hero__title">
-            Selected Projects
-            <span class="gradient-text">With Real Impact</span>
+            Six years,
+            <span class="gradient-text">fifty-odd products.</span>
           </h1>
           <p class="portfolio-hero__description">
-            Every project tells a story of transformation - from concept to
-            conversion, idea to execution. Here's how I've helped businesses
-            achieve their digital goals.
+            Storefronts, platforms, apps, and the occasional rescue job. Some of
+            this is client work through Sato Builds. Some of it is ours. A few
+            I can't name.
           </p>
         </div>
       </div>
@@ -48,6 +49,15 @@
         <!-- Error State -->
         <div v-else-if="error" class="error-state">
           <p>{{ error }}</p>
+        </div>
+
+        <!-- Empty State -->
+        <div v-else-if="!filteredProjects.length" class="empty-state">
+          <p class="empty-state__title">Nothing here yet</p>
+          <p class="empty-state__text">
+            No projects match that filter. Try another category, or
+            <NuxtLink to="/contact">tell me what you're building</NuxtLink>.
+          </p>
         </div>
 
         <!-- Projects Grid -->
@@ -169,92 +179,46 @@
 
             <!-- Card Content -->
             <div class="project-card__content">
-              <!-- Always Visible Header -->
-              <div class="project-card__header">
-                <!-- Tech Stack Pills -->
-                <div class="project-card__tech-stack">
-                  <div
-                    v-for="tech in project.technologies.slice(0, 3)"
-                    :key="tech"
-                    class="project-card__tech-pill"
-                  >
-                    {{ tech }}
-                  </div>
-                  <div
-                    v-if="project.technologies.length > 3"
-                    class="project-card__tech-more"
-                  >
-                    +{{ project.technologies.length - 3 }}
-                  </div>
-                </div>
+              <h3 class="project-card__title">{{ project.title }}</h3>
 
-                <!-- Project Title -->
-                <h3 class="project-card__title">{{ project.title }}</h3>
+              <p v-if="project.description" class="project-card__description">
+                {{ project.description }}
+              </p>
 
-                <!-- Live URL -->
+              <p class="project-card__meta-line">
+                <span v-if="project.country">{{ project.country }}</span>
+                <span v-if="project.year">{{ project.year }}</span>
+                <span v-if="project.technologies.length">{{
+                  project.technologies.slice(0, 3).join(" / ")
+                }}</span>
+              </p>
+
+              <div class="project-card__foot">
                 <a
                   v-if="project.liveUrl && !project.confidential"
                   :href="project.liveUrl"
                   target="_blank"
+                  rel="noopener"
                   class="project-card__url"
                   @click.stop
                 >
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M18 13V19A2 2 0 0 1 16 21H5A2 2 0 0 1 3 19V8A2 2 0 0 1 5 6H11"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    />
-                    <path
-                      d="M15 3H21V9"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    />
-                    <path
-                      d="M10 14L21 3"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    />
-                  </svg>
-                  <span>{{
+                  {{
                     project.liveUrl
                       .replace(/^https?:\/\//, "")
+                      .replace(/^www\./, "")
                       .replace(/\/$/, "")
-                  }}</span>
+                  }}
                 </a>
-              </div>
+                <span v-else class="project-card__url project-card__url--muted">
+                  Under NDA
+                </span>
 
-              <!-- Click to View More Indicator -->
-              <div class="project-card__view-more">
-                <span>Click to view details</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M7 17L17 7"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M7 7H17V17"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
+                <span class="project-card__arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
               </div>
             </div>
           </div>
@@ -634,12 +598,12 @@ const isModalOpen = ref(false);
 // Projects section ref for scrolling
 const projectsSection = ref(null);
 
-// Use Calendly composable
+// Booking popup (cal.com)
 const { openCalendlyPopup } = useCalendly();
 
 // Meta tags
 useHead({
-  title: "Portfolio - Sahar Hage | Digital Solutions That Drive Results",
+  title: "Selected work - Sahar Hage",
   meta: [
     {
       name: "description",
@@ -721,24 +685,22 @@ const enhancedPrevPage = () => {
 // Stats data (use dynamic stats from composable)
 const stats = computed(() => [
   {
-    number: `50+`,
-    label: "Projects Completed",
-    description: "Delivered",
+    id: 1,
+    number: "6",
+    label: "Years building",
+    description: "Shipping products since 2019",
   },
   {
+    id: 2,
     number: "50+",
-    label: "Happy Clients",
-    description: "Worldwide",
+    label: "Products shipped",
+    description: "Storefronts, platforms, apps",
   },
   {
-    number: "6+",
-    label: "Years Experience",
-    description: "Building",
-  },
-  {
-    number: "99%",
-    label: "Client Satisfaction",
-    description: "Rate",
+    id: 3,
+    number: "3",
+    label: "Companies co-founded",
+    description: "Sato Builds, Bayté Azka, treatd",
   },
 ]);
 
@@ -814,9 +776,7 @@ const testimonials = [
 }
 
 .portfolio-hero__content {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
+  max-width: 1000px;
 }
 
 .portfolio-hero__title {
@@ -827,6 +787,7 @@ const testimonials = [
 }
 
 .portfolio-hero__description {
+  max-width: $measure-prose;
   font-size: $font-size-xl;
   color: $color-text-light;
   line-height: 1.6;
@@ -842,7 +803,7 @@ const testimonials = [
 
 .filters {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: $space-md;
   flex-wrap: wrap;
 }
@@ -879,6 +840,35 @@ const testimonials = [
 }
 
 // Loading and Error States
+.portfolio-hero__kicker {
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $color-text-lighter;
+  margin-bottom: $space-lg;
+}
+
+.empty-state {
+  padding: $space-4xl 0;
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+}
+
+.empty-state__title {
+  font-family: $font-family-display;
+  font-size: $font-size-3xl;
+  margin-bottom: $space-sm;
+}
+
+.empty-state__text {
+  color: $color-text-light;
+  max-width: $measure-prose;
+
+  a {
+    color: $color-accent;
+  }
+}
+
 .loading-state,
 .error-state {
   text-align: center;
@@ -1117,6 +1107,9 @@ const testimonials = [
 
 // Card Content
 .project-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: $space-xl;
   position: relative;
   z-index: 1;
@@ -1126,32 +1119,62 @@ const testimonials = [
   margin-bottom: $space-lg;
 }
 
-.project-card__tech-stack {
-  display: flex;
-  gap: $space-sm;
-  margin-bottom: $space-lg;
-  flex-wrap: wrap;
-}
-
-.project-card__tech-pill {
-  background: rgba(239, 195, 202, 0.1);
-  color: $color-accent;
-  padding: $space-xs $space-md;
-  border-radius: $radius-full;
-  font-size: $font-size-xs;
-  font-weight: 600;
-  border: 1px solid rgba(239, 195, 202, 0.2);
-  backdrop-filter: blur(10px);
-}
-
-.project-card__tech-more {
-  background: rgba(255, 255, 255, 0.05);
+.project-card__description {
   color: $color-text-light;
-  padding: $space-xs $space-md;
-  border-radius: $radius-full;
-  font-size: $font-size-xs;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: $font-size-md;
+  line-height: $line-height-relaxed;
+  margin-bottom: $space-lg;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-card__meta-line {
+  font-size: $font-size-sm;
+  color: $color-text-lighter;
+  margin-bottom: $space-lg;
+
+  span + span::before {
+    content: " · ";
+    opacity: 0.5;
+  }
+}
+
+.project-card__foot {
+  margin-top: auto;
+  padding-top: $space-lg;
+  border-top: 1px solid $color-border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+}
+
+.project-card__url {
+  color: $color-accent;
+  font-size: $font-size-sm;
+  text-decoration: none;
+  word-break: break-all;
+
+  &:hover { text-decoration: underline; }
+
+  &--muted {
+    color: $color-text-lighter;
+    font-style: italic;
+  }
+}
+
+.project-card__arrow {
+  color: $color-text-lighter;
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform $transition-base $ease-out, color $transition-base;
+}
+
+.project-card:hover .project-card__arrow {
+  color: $color-accent;
+  transform: translate(3px, -3px);
 }
 
 .project-card__title {

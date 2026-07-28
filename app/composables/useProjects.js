@@ -1,228 +1,208 @@
+const STRAPI_URL =
+  "https://meaningful-art-5d6c04fcf7.strapiapp.com/api/public-projects?populate=*&pagination[pageSize]=1000";
+
+const FALLBACK_CATEGORIES = [
+  "All",
+  "Brand & Marketing",
+  "E-Commerce",
+  "SaaS Platform",
+  "Web Application",
+  "Custom Development",
+];
+
+const transformProject = (project) => ({
+  id: project.id,
+  documentId: project.documentId,
+  title: project.title,
+  description: project.description,
+  image: project.image?.url,
+  technologies: project.technologies || [],
+  category: project.category,
+  featured: project.featured || false,
+  confidential: project.confidential || false,
+  liveUrl: project.website || "",
+  country: project.country,
+  results: project.results || [],
+  order: project.order || 0,
+  year: new Date(project.createdAt).getFullYear(),
+  status: "completed",
+  client: project.title,
+  createdAt: project.createdAt,
+  updatedAt: project.updatedAt,
+});
+
 export const useProjects = () => {
-  // Project categories for filtering - will be populated from API
-  const categories = ref(["All"]);
+  // Fetched during SSR so projects are in the server-rendered HTML.
+  // Previously this ran client-side only, which meant search engines and
+  // link previews saw an empty portfolio.
+  //
+  // Failure is non-fatal by design: if Strapi is slow or down the page still
+  // renders, just without projects. Never let the CMS take the site down.
+  const fetchProjectData = async () => {
+    const response = await $fetch(STRAPI_URL, {
+      timeout: 8000,
+      headers: {
+        "User-Agent": "saharhage.com",
+        Accept: "application/json",
+      },
+    });
 
-  // All projects data - will be fetched from Strapi
-  const allProjects = ref([]);
-  const isLoading = ref(false);
-  const error = ref(null);
+    if (!response?.data) return { projects: [], categories: FALLBACK_CATEGORIES, ok: false };
 
-  // Fetch projects from Strapi API
-  const fetchProjects = async () => {
-    isLoading.value = true;
-    error.value = null;
+    const projects = response.data
+      .map(transformProject)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
 
-    try {
-      const response = await $fetch(
-        "https://meaningful-art-5d6c04fcf7.strapiapp.com/api/public-projects?populate=*&pagination[pageSize]=1000",
-      );
+    const unique = [...new Set(response.data.map((p) => p.category))].filter(Boolean);
 
-      if (response?.data) {
-        // Transform Strapi data to match our component structure
-        allProjects.value = response.data.map((project) => ({
-          id: project.id,
-          documentId: project.documentId,
-          title: project.title,
-          description: project.description,
-          image: project.image?.url,
-          technologies: project.technologies || [],
-          category: project.category,
-          featured: project.featured || false,
-          confidential: project.confidential || false,
-          liveUrl: project.website || "",
-          country: project.country,
-          results: project.results || [],
-          order: project.order || 0,
-          year: new Date(project.createdAt).getFullYear(),
-          status: "completed",
-          client: project.title,
-          createdAt: project.createdAt,
-          updatedAt: project.updatedAt,
-        }));
-
-        // Sort by order field
-        allProjects.value.sort((a, b) => (a.order || 0) - (b.order || 0));
-
-        // Extract unique categories from projects
-        const uniqueCategories = [
-          ...new Set(response.data.map((project) => project.category)),
-        ];
-        categories.value = ["All", ...uniqueCategories.sort()];
-      }
-    } catch (err) {
-      console.error("Failed to fetch projects:", err);
-      error.value = "Failed to load projects";
-
-      // Fallback to static data if API fails
-      allProjects.value = [];
-      categories.value = [
-        "All",
-        "Brand & Marketing",
-        "E-Commerce",
-        "SaaS Platform",
-        "Web Application",
-        "Custom Development",
-      ];
-    } finally {
-      isLoading.value = false;
-    }
+    return { projects, categories: ["All", ...unique.sort()], ok: true };
   };
 
-  // Initialize data on composable creation
-  if (process.client) {
-    fetchProjects();
-  }
+  const { data, pending, error, refresh } = useAsyncData(
+    "public-projects",
+    async () => {
+      try {
+        return await fetchProjectData();
+      } catch (err) {
+        console.error("Failed to fetch projects (SSR):", err);
+        // Non-fatal: the page still renders. The client retries below, so the
+        // worst case matches the old client-only behaviour rather than a
+        // blank portfolio.
+        return { projects: [], categories: FALLBACK_CATEGORIES, ok: false };
+      }
+    },
+    {
+      default: () => ({ projects: [], categories: FALLBACK_CATEGORIES, ok: false }),
+    },
+  );
+
+  // If the server could not reach the CMS, try again from the browser once
+  // mounted. Server-side blocks (WAF, IP reputation, bot rules) usually do not
+  // apply to a real browser request from the user's own network. This is what
+  // guarantees the change can never be worse than the old client-only fetch.
+  const clientRetried = ref(false);
+  onMounted(async () => {
+    if (data.value?.ok || clientRetried.value) return;
+    clientRetried.value = true;
+    try {
+      data.value = await fetchProjectData();
+    } catch (err) {
+      console.error("Failed to fetch projects (client retry):", err);
+    }
+  });
+
+  const allProjects = computed(() => data.value?.projects ?? []);
+  const categories = computed(() => data.value?.categories ?? FALLBACK_CATEGORIES);
+  const isLoading = pending;
 
   // Reactive filter state
   const selectedCategory = ref("All");
   const searchQuery = ref("");
-  const sortBy = ref("newest"); // newest, oldest, title
+  const sortBy = ref("newest");
 
   // Pagination state
   const currentPage = ref(1);
   const itemsPerPage = ref(6);
-  const totalPages = ref(0);
 
-  // Computed filtered projects (without pagination)
   const allFilteredProjects = computed(() => {
     let projects = allProjects.value;
 
-    // Filter by category
     if (selectedCategory.value !== "All") {
-      projects = projects.filter(
-        (project) => project.category === selectedCategory.value,
-      );
+      projects = projects.filter((p) => p.category === selectedCategory.value);
     }
 
-    // Filter by search query
     if (searchQuery.value) {
       const query = searchQuery.value.toLowerCase();
       projects = projects.filter(
-        (project) =>
-          project.title.toLowerCase().includes(query) ||
-          project.description.toLowerCase().includes(query) ||
-          project.technologies.some((tech) =>
-            tech.toLowerCase().includes(query),
-          ),
+        (p) =>
+          p.title?.toLowerCase().includes(query) ||
+          p.description?.toLowerCase().includes(query) ||
+          p.technologies.some((tech) => tech.toLowerCase().includes(query)),
       );
-    }
-
-    // Update total pages when filters change
-    totalPages.value = Math.ceil(projects.length / itemsPerPage.value);
-
-    // Reset to first page when filters change
-    if (currentPage.value > totalPages.value && totalPages.value > 0) {
-      currentPage.value = 1;
     }
 
     return projects;
   });
 
-  // Computed paginated projects
-  const filteredProjects = computed(() => {
-    const start = (currentPage.value - 1) * itemsPerPage.value;
-    const end = start + itemsPerPage.value;
-    return allFilteredProjects.value.slice(start, end);
-  });
-
-  // Get featured projects only
-  const featuredProjects = computed(() =>
-    allProjects.value.filter((project) => project.featured),
+  // Derived, not written to during render (the old version mutated a ref
+  // inside a computed, which is a side effect Vue does not guarantee).
+  const totalPages = computed(() =>
+    Math.ceil(allFilteredProjects.value.length / itemsPerPage.value),
   );
 
-  // Get project by ID
-  const getProjectById = (id) => {
-    return allProjects.value.find((project) => project.id === parseInt(id));
-  };
+  // Clamp the page when filters shrink the result set.
+  watch(allFilteredProjects, () => {
+    if (currentPage.value > totalPages.value) currentPage.value = 1;
+  });
 
-  // Get related projects (same category, excluding current)
-  const getRelatedProjects = (currentProject, limit = 3) => {
-    return allProjects.value
+  const filteredProjects = computed(() => {
+    const start = (currentPage.value - 1) * itemsPerPage.value;
+    return allFilteredProjects.value.slice(start, start + itemsPerPage.value);
+  });
+
+  const featuredProjects = computed(() =>
+    allProjects.value.filter((p) => p.featured),
+  );
+
+  const getProjectById = (id) =>
+    allProjects.value.find((p) => p.id === parseInt(id));
+
+  const getRelatedProjects = (currentProject, limit = 3) =>
+    allProjects.value
       .filter(
-        (project) =>
-          project.id !== currentProject.id &&
-          project.category === currentProject.category,
+        (p) => p.id !== currentProject.id && p.category === currentProject.category,
       )
       .slice(0, limit);
-  };
 
-  // Get projects by technology
-  const getProjectsByTechnology = (technology) => {
-    return allProjects.value.filter((project) =>
-      project.technologies.includes(technology),
-    );
-  };
+  const getProjectsByTechnology = (technology) =>
+    allProjects.value.filter((p) => p.technologies.includes(technology));
 
-  // Pagination methods
   const goToPage = (page) => {
-    if (page >= 1 && page <= totalPages.value) {
-      currentPage.value = page;
-    }
+    if (page >= 1 && page <= totalPages.value) currentPage.value = page;
   };
 
   const nextPage = () => {
-    if (currentPage.value < totalPages.value) {
-      currentPage.value++;
-    }
+    if (currentPage.value < totalPages.value) currentPage.value++;
   };
 
   const prevPage = () => {
-    if (currentPage.value > 1) {
-      currentPage.value--;
-    }
+    if (currentPage.value > 1) currentPage.value--;
   };
 
-  // Get all unique technologies
   const allTechnologies = computed(() => {
     const techs = new Set();
-    allProjects.value.forEach((project) => {
-      project.technologies.forEach((tech) => techs.add(tech));
-    });
+    allProjects.value.forEach((p) => p.technologies.forEach((t) => techs.add(t)));
     return Array.from(techs).sort();
   });
 
-  // Statistics
   const projectStats = computed(() => ({
     total: allProjects.value.length,
     completed: allProjects.value.filter((p) => p.status === "completed").length,
     featured: featuredProjects.value.length,
-    categories: categories.value.length - 1, // Exclude 'All'
+    categories: categories.value.length - 1,
     technologies: allTechnologies.value.length,
   }));
 
   return {
-    // Data
-    allProjects: readonly(allProjects),
-    categories: readonly(categories),
-
-    // Loading states
-    isLoading: readonly(isLoading),
-    error: readonly(error),
-
-    // Filtered data
+    allProjects,
+    categories,
+    isLoading,
+    error,
     filteredProjects,
     featuredProjects,
     allFilteredProjects,
-
-    // Filter state
     selectedCategory,
     searchQuery,
     sortBy,
-
-    // Pagination state
     currentPage,
     itemsPerPage,
-    totalPages: readonly(totalPages),
-
-    // Computed
+    totalPages,
     allTechnologies,
     projectStats,
-
-    // Methods
     getProjectById,
     getRelatedProjects,
     getProjectsByTechnology,
-    fetchProjects,
+    fetchProjects: refresh,
     goToPage,
     nextPage,
     prevPage,

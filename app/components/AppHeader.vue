@@ -28,7 +28,7 @@
           </li>
           <li class="nav__item">
             <NuxtLink to="/services" class="nav__link" @click="closeMobileMenu"
-              >Services</NuxtLink
+              >Partner</NuxtLink
             >
           </li>
           <li class="nav__item">
