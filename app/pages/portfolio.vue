@@ -11,8 +11,8 @@
           </h1>
           <p class="portfolio-hero__description">
             Storefronts, platforms, apps, and the occasional rescue job. Some of
-            this is client work through Sato Builds. Some of it is ours. A few
-            I can't name.
+            this is client work through Sato Builds. Some of it is ours. A few I
+            can't name.
           </p>
         </div>
       </div>
@@ -214,8 +214,14 @@
                 </span>
 
                 <span class="project-card__arrow" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </span>
@@ -307,8 +313,8 @@
     <section class="portfolio-testimonials">
       <div class="container">
         <h2 class="portfolio-testimonials__title">
-          What Clients Say About
-          <span class="gradient-text">Working With Me</span>
+          What they said
+          <span class="gradient-text">afterwards</span>
         </h2>
         <div class="testimonials-grid">
           <div
@@ -317,14 +323,6 @@
             class="testimonial-card"
           >
             <div class="testimonial-card__content">
-              <div class="testimonial-card__stars">
-                <span
-                  v-for="star in testimonial.rating"
-                  :key="star"
-                  class="testimonial-card__star"
-                  >★</span
-                >
-              </div>
               <p class="testimonial-card__text">{{ testimonial.content }}</p>
             </div>
             <div class="testimonial-card__author">
@@ -348,12 +346,11 @@
       <div class="container">
         <div class="portfolio-cta__content">
           <h2 class="portfolio-cta__title">
-            Ready to Start Your
-            <span class="gradient-text">Next Project</span>?
+            Something you want
+            <span class="gradient-text">built properly?</span>
           </h2>
           <p class="portfolio-cta__description">
-            Let's discuss how I can help transform your ideas into reality.
-            Every great project starts with a conversation.
+            Tell me what you have. Half an idea is enough to start.
           </p>
           <button
             @click="openCalendlyPopup"
@@ -373,159 +370,52 @@
         @click="closeProjectModal"
       >
         <div class="project-modal" @click.stop>
-          <!-- Modal Header -->
-          <div class="project-modal__header">
-            <div class="project-modal__header-content">
-              <div class="project-modal__badges">
-                <div
-                  v-if="selectedProject?.country"
-                  class="project-modal__country-badge"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M21 10C21 17 12 23 12 23S3 17 3 10A8 8 0 0 1 12 2A8 8 0 0 1 21 10Z"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    />
-                    <circle
-                      cx="12"
-                      cy="10"
-                      r="3"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    />
-                  </svg>
-                  {{ selectedProject?.country }}
-                </div>
-                <div
-                  v-if="selectedProject?.confidential"
-                  class="project-modal__confidential-badge"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1Z"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    />
-                    <path
-                      d="M9 12L11 14L15 10"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                    />
-                  </svg>
-                  Confidential
-                </div>
-              </div>
-              <button class="project-modal__close" @click="closeProjectModal">
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M18 6L6 18"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    d="M6 6L18 18"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
+          <button
+            class="project-modal__close"
+            aria-label="Close"
+            @click="closeProjectModal"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
 
           <!-- Modal Content -->
-          <div
-            :class="[
-              'project-modal__content',
-              {
-                'project-modal__content--full-width':
-                  selectedProject?.confidential,
-              },
-            ]"
-          >
-            <!-- Project Image - Sticky Left Side (only for non-confidential) -->
+          <div class="project-modal__content">
+            <!-- Screenshot across the full width: these are websites -->
             <div
-              v-if="selectedProject && !selectedProject.confidential"
-              class="project-modal__image-section"
+              v-if="
+                selectedProject &&
+                !selectedProject.confidential &&
+                selectedProject.image
+              "
+              class="project-modal__shot"
             >
-              <div class="project-modal__image">
-                <img
-                  :src="selectedProject.image"
-                  :alt="selectedProject.title"
-                />
-              </div>
+              <img :src="selectedProject.image" :alt="selectedProject.title" />
             </div>
 
-            <!-- Project Info - Scrollable Right Side (or full width for confidential) -->
-            <div class="project-modal__info">
-              <div class="project-modal__tech-stack">
-                <div
-                  v-for="tech in selectedProject?.technologies"
-                  :key="tech"
-                  class="project-modal__tech-pill"
-                >
-                  {{ tech }}
-                </div>
-              </div>
-
+            <div class="project-modal__body">
               <h2 class="project-modal__title">{{ selectedProject?.title }}</h2>
 
-              <a
-                v-if="
-                  selectedProject?.liveUrl && !selectedProject?.confidential
-                "
-                :href="selectedProject.liveUrl"
-                target="_blank"
-                class="project-modal__url"
-                @click.stop
-              >
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M18 13V19A2 2 0 0 1 16 21H5A2 2 0 0 1 3 19V8A2 2 0 0 1 5 6H11"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path d="M15 3H21V9" stroke="currentColor" stroke-width="2" />
-                  <path
-                    d="M10 14L21 3"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                </svg>
-                <span>{{
-                  selectedProject?.liveUrl
-                    ?.replace(/^https?:\/\//, "")
-                    .replace(/\/$/, "")
+              <p class="project-modal__meta">
+                <span v-if="selectedProject?.country">{{
+                  selectedProject.country
                 }}</span>
-              </a>
+                <span v-if="selectedProject?.year">{{
+                  selectedProject.year
+                }}</span>
+                <span v-if="selectedProject?.category">{{
+                  selectedProject.category
+                }}</span>
+              </p>
 
               <p class="project-modal__description">
                 {{ selectedProject?.description }}
@@ -535,35 +425,37 @@
                 v-if="selectedProject?.results?.length"
                 class="project-modal__results"
               >
-                <h3 class="project-modal__results-title">
-                  Key Results & Impact
-                </h3>
-                <div class="project-modal__results-list">
-                  <div
+                <h3 class="project-modal__results-title">What changed</h3>
+                <ul class="project-modal__results-list">
+                  <li
                     v-for="result in selectedProject.results"
                     :key="result"
                     class="project-modal__result-item"
                   >
-                    <div class="project-modal__result-icon">
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M20 6L9 17L4 12"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    </div>
-                    <span>{{ result }}</span>
-                  </div>
-                </div>
+                    {{ result }}
+                  </li>
+                </ul>
+              </div>
+
+              <div class="project-modal__foot">
+                <p
+                  v-if="selectedProject?.technologies?.length"
+                  class="project-modal__tech"
+                >
+                  {{ selectedProject.technologies.join(" · ") }}
+                </p>
+
+                <a
+                  v-if="
+                    selectedProject?.liveUrl && !selectedProject?.confidential
+                  "
+                  :href="selectedProject.liveUrl"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn--secondary project-modal__visit"
+                >
+                  Visit the site
+                </a>
               </div>
             </div>
           </div>
@@ -745,6 +637,129 @@ const testimonials = [
 </script>
 
 <style lang="scss" scoped>
+.project-modal__content {
+  display: block;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.project-modal__close {
+  position: absolute;
+  top: $space-md;
+  right: $space-md;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: $radius-full;
+  background: rgba(18, 18, 18, 0.72);
+  backdrop-filter: blur(8px);
+  color: $color-text;
+  cursor: pointer;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: rgba(18, 18, 18, 0.92);
+  }
+}
+
+.project-modal__shot {
+  background: $color-surface-light;
+  border-bottom: 1px solid $color-border;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center top;
+  }
+}
+
+.project-modal__body {
+  padding: $space-2xl;
+}
+
+.project-modal__title {
+  font-family: $font-family-display;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-tight;
+  margin-bottom: $space-sm;
+}
+
+.project-modal__meta {
+  font-size: $font-size-sm;
+  color: $color-text-lighter;
+  margin-bottom: $space-xl;
+
+  span + span::before {
+    content: " · ";
+    opacity: 0.5;
+  }
+}
+
+.project-modal__description {
+  font-size: $font-size-lg;
+  color: $color-text-light;
+  line-height: $line-height-relaxed;
+  max-width: $measure-prose;
+  margin-bottom: $space-xl;
+}
+
+.project-modal__results {
+  padding: $space-lg 0 $space-xl;
+}
+
+.project-modal__results-title {
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: $color-accent;
+  margin-bottom: $space-md;
+}
+
+.project-modal__results-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-modal__result-item {
+  color: $color-text-light;
+  padding-left: $space-lg;
+  margin-bottom: $space-sm;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $color-accent;
+  }
+}
+
+.project-modal__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-lg;
+  padding-top: $space-lg;
+  border-top: 1px solid $color-border;
+  flex-wrap: wrap;
+}
+
+.project-modal__tech {
+  font-size: $font-size-sm;
+  color: $color-text-lighter;
+}
+
 .portfolio {
   min-height: 100vh;
 }
@@ -791,8 +806,6 @@ const testimonials = [
   font-size: $font-size-xl;
   color: $color-text-light;
   line-height: 1.6;
-  max-width: 600px;
-  margin: 0 auto;
 }
 
 // Filters
@@ -981,7 +994,8 @@ const testimonials = [
 // Media Section (Image or Confidential Visual)
 .project-card__media {
   position: relative;
-  height: 320px; // Increased from 240px to show more of the website images
+  height: fit-content;
+  min-height: 210px;
   overflow: hidden;
   z-index: 1;
 
@@ -1008,7 +1022,9 @@ const testimonials = [
 .project-card__image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  // contain, not cover: the whole screenshot is visible instead of a top crop
+  object-fit: contain;
+  background: $color-surface-light;
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -1157,11 +1173,13 @@ const testimonials = [
   text-decoration: none;
   word-break: break-all;
 
-  &:hover { text-decoration: underline; }
+  &:hover {
+    text-decoration: underline;
+  }
 
   &--muted {
     color: $color-text-lighter;
-    font-style: italic;
+    font-style: normal;
   }
 }
 
@@ -1183,31 +1201,6 @@ const testimonials = [
   color: $color-primary;
   margin-bottom: $space-md;
   line-height: 1.3;
-}
-
-.project-card__url {
-  display: inline-flex;
-  align-items: center;
-  gap: $space-sm;
-  color: $color-accent;
-  font-size: $font-size-sm;
-  font-weight: 500;
-  text-decoration: none;
-  padding: $space-sm $space-md;
-  background: rgba(239, 195, 202, 0.05);
-  border: 1px solid rgba(239, 195, 202, 0.1);
-  border-radius: $radius-lg;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background: rgba(239, 195, 202, 0.1);
-    border-color: rgba(239, 195, 202, 0.3);
-    transform: translateY(-2px);
-  }
-
-  svg {
-    opacity: 0.7;
-  }
 }
 
 // View More Indicator
@@ -1277,13 +1270,13 @@ const testimonials = [
 }
 
 .portfolio-testimonials__title {
-  text-align: center;
   font-size: $font-size-3xl;
   font-weight: 700;
   margin-bottom: $space-2xl;
 }
 
 .testimonials-grid {
+  align-items: start;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: $space-3xl;
@@ -1299,17 +1292,11 @@ const testimonials = [
   justify-content: space-between;
 }
 
-.testimonial-card__stars {
-  color: #fbbf24;
-  font-size: $font-size-lg;
-  margin-bottom: $space-md;
-}
-
 .testimonial-card__text {
   color: $color-text-light;
   line-height: 1.6;
   margin-bottom: $space-xl;
-  font-style: italic;
+  font-style: normal;
 }
 
 .testimonial-card__author {
@@ -1543,75 +1530,6 @@ const testimonials = [
     border-color: rgba(239, 195, 202, 0.3);
     color: $color-accent;
     transform: scale(1.1);
-  }
-}
-
-.project-modal__content {
-  display: flex;
-  gap: $space-3xl;
-  padding: $space-3xl;
-  max-height: calc(90vh - 120px);
-  min-height: 0; // Important for flex children to be scrollable
-
-  &--full-width {
-    // For confidential projects without images
-    .project-modal__info {
-      max-width: 800px; // Limit width for better readability
-      margin: 0 auto; // Center the content
-    }
-  }
-
-  @media (max-width: $breakpoint-tablet) {
-    flex-direction: column;
-    gap: $space-2xl;
-    padding: $space-2xl;
-    overflow-y: auto;
-
-    &--full-width {
-      .project-modal__info {
-        max-width: none;
-        margin: 0;
-      }
-    }
-  }
-}
-
-.project-modal__image-section {
-  flex: 0 0 45%; // Fixed width for image section
-  position: sticky;
-  top: 0;
-  height: fit-content;
-
-  @media (max-width: $breakpoint-tablet) {
-    position: static;
-    flex: none;
-  }
-}
-
-.project-modal__image {
-  border-radius: 16px;
-  overflow: hidden;
-  aspect-ratio: 16/10;
-  width: 100%;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-.project-modal__info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: $space-lg;
-  overflow-y: auto;
-  padding-right: $space-sm; // Add some padding for the scrollbar
-
-  @media (max-width: $breakpoint-tablet) {
-    overflow-y: visible;
-    padding-right: 0;
   }
 }
 
