@@ -1,0 +1,1165 @@
+[
+  {
+    "id": 83,
+    "documentId": "yf742jg61q4gkmtudwqfjkkv",
+    "title": "Marra",
+    "description": "Marra is a creative and branding agency that helps companies define their identity and tell their story through design.\n\nCore Functionality:\n– Marketing and portfolio website showcasing the agency's work and capabilities\n– Dynamic case-study and project architecture managed through a headless CMS\n– Fully responsive, performance-focused front end built for a design-led brand",
+    "order": 18,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://wearemarra.com/",
+    "results": [
+      "Designed and Built a Brand-Led Portfolio Website from Scratch",
+      "Architected a Flexible Case-Study & Project Content Structure",
+      "Integrated a Headless CMS for Fully Dynamic Content Management",
+      "Migrated CMS Infrastructure to Self-Hosted Railway for Full Control",
+      "Handled End-to-End DNS Migration to Vercel with Zero Downtime",
+      "Optimized Performance, SEO, and Mobile Responsiveness Across All Pages"
+    ],
+    "technologies": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Strapi CMS",
+      "SCSS"
+    ],
+    "country": "Saudi Arabia",
+    "createdAt": "2026-06-13T10:05:17.931Z",
+    "updatedAt": "2026-06-13T10:05:17.931Z",
+    "image": {
+      "url": "/images/portfolio/marra.png",
+      "width": 3024,
+      "height": 1646,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 80,
+    "documentId": "v062mafofa80kgaxwd9p2tkq",
+    "title": "BMA Paints",
+    "description": "BMA Paints is a leading Lebanese industrial paint manufacturer exporting to over 40 countries across Africa, the Middle East, and beyond.\n\nCore Functionality:\n- Full marketing website with product catalog, technical data sheets, and color tools\n- Careers portal with job listings and online application system\n- CSR & Portfolio showcase, news section, and global reach map\n- Smart Tools suite: Color Guide, RAL Color Selector, and Catalogues\n- Quote request system with cart and Web3Forms email integration\n- Strapi CMS-powered content for products, news, careers, and media",
+    "order": 19,
+    "category": "Brand & Marketing",
+    "featured": true,
+    "confidential": null,
+    "website": "https://bmapaints.com",
+    "results": [
+      "Built Full-Scale Marketing & E-Commerce Frontend from Scratch",
+      "Engineered Multi-Language Product Catalog with Smart Search",
+      "Developed End-to-End Careers Portal with Application & CV Upload",
+      "Integrated Strapi CMS for Dynamic Content Management",
+      "Created Interactive Color Tools & Technical Data Sheet System",
+      "Optimized Performance, SEO, and Mobile Responsiveness Across All Pages"
+    ],
+    "technologies": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Strapi CMS",
+      "SCSS"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2026-04-17T13:23:25.382Z",
+    "updatedAt": "2026-04-17T13:23:25.382Z",
+    "image": {
+      "url": "/images/portfolio/bma-paints.png",
+      "width": 1518,
+      "height": 830,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 98,
+    "documentId": "aq0lwa94v7x3sl825x99s36e",
+    "title": "Accident Professionals",
+    "description": "Accident Professionals is a Georgia-based personal injury referral network that connects accident victims with vetted attorneys and supports them from first call through settlement.\n\nCore Functionality:\n- Multi-page marketing and lead-generation website covering practice areas, service locations, and the firm's legal network\n- Nested practice-area architecture (auto accidents, premises liability, workplace accidents) with dedicated pages per case type\n- City-level location pages across Metro Atlanta, North Georgia, Central Georgia, and South & Coastal Georgia\n- Headless CMS powering services, city pages, blog, and site-wide content\n- Lead capture and click-to-call conversion paths with full analytics and tag management\n- SEO-first architecture built for local and practice-area search visibility\n\nRole: Development partner. Frontend build, CMS architecture, and technical SEO implementation, delivered in collaboration with the agency responsible for UI/UX design and SEO copy.",
+    "order": 19,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://accidentprofessionals.com/",
+    "results": [
+      "Built a Multi-Page Legal Referral Platform from Scratch",
+      "Architected a Nested Practice-Area and Location Page System",
+      "Integrated a Headless CMS for Fully Dynamic Content Management",
+      "Implemented Programmatic SEO Across City and Case-Type Pages",
+      "Set Up Tag Management, Conversion Tracking, and Lead Capture",
+      "Translated Agency Designs into a Pixel-Accurate Responsive Build",
+      "Optimized Performance, SEO, and Mobile Responsiveness Across All Pages"
+    ],
+    "technologies": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Strapi CMS",
+      "SCSS"
+    ],
+    "country": "USA",
+    "createdAt": "2026-08-18T14:01:20.512Z",
+    "updatedAt": "2026-08-18T14:04:57.970Z",
+    "image": {
+      "url": "/images/portfolio/accident-professionals.png",
+      "width": 3022,
+      "height": 1642,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 97,
+    "documentId": "li7xwktfmmwq8oujor4a4ke7",
+    "title": "CasePro Management",
+    "description": "CasePro delivers outsourced case management services for personal injury law firms, giving them the operational infrastructure to handle more cases without adding headcount.\n\nCore Functionality:\n- B2B marketing website positioning a five-pillar service offering to law firm decision-makers\n- Structured service pages covering operations design, systems infrastructure, embedded staffing, surge support, and performance management\n- Resources section for ongoing content publication\n- Headless CMS driving service content, resources, and media\n- Lead capture through contact and callback request flows, with click-to-call conversion paths\n- Analytics and tag management configured for lead attribution\n\nRole: Development partner. Frontend build, CMS architecture, and technical SEO implementation, delivered in collaboration with the agency responsible for UI/UX design and SEO copy.",
+    "order": 21,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://www.casepromanagement.com/",
+    "results": [
+      "Built a B2B Service Website from Scratch",
+      "Architected a Modular Service and Resource Content Structure",
+      "Integrated a Headless CMS for Fully Dynamic Content Management",
+      "Built Lead Capture and Callback Request Conversion Flows",
+      "Set Up Tag Management and Conversion Tracking",
+      "Translated Agency Designs into a Pixel-Accurate Responsive Build",
+      "Optimized Performance, SEO, and Mobile Responsiveness Across All Pages"
+    ],
+    "technologies": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Strapi CMS",
+      "SCSS"
+    ],
+    "country": "USA",
+    "createdAt": "2026-08-18T14:01:52.181Z",
+    "updatedAt": "2026-08-18T14:04:50.132Z",
+    "image": {
+      "url": "/images/portfolio/casepro-management.png",
+      "width": 3018,
+      "height": 1640,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 86,
+    "documentId": "amvde4e4xdt6mm908e1naaqx",
+    "title": "Boîte de l'artisan",
+    "description": "Boîte de l'Artisan is a fourth-generation heritage design and manufacturing house specializing in custom accessories for luxury hospitality and bespoke commissions. With a UAE front office in Dubai and in-house production in Lebanon, every piece is designed, prototyped, manufactured, and finished under full internal control.\n\nCore Functionality:\n– Brand and portfolio website for a luxury OS&E and FF&E accessories maker\n– Two distinct collection lines, GASHI (hospitality) and ZEPURE (bespoke objects), with dedicated content structures\n– Case-study system showcasing five-star hospitality projects such as The St. Regis Al Mouj Muscat\n– Confidential, approval-gated project showcases for VIP work",
+    "order": 23,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://www.boitedelartisan.com/",
+    "results": [
+      "Designed and Built a Luxury Brand Website from Scratch",
+      "Architected Dual Collection Structures for GASHI and ZEPURE Lines",
+      "Developed a Case-Study System to Showcase Hospitality Projects",
+      "Integrated Strapi CMS for Dynamic Content Management",
+      "Migrated DNS and Hosting from A2 Hosting to Vercel with Zero Downtime",
+      "Optimized Performance, SEO, and Mobile Responsiveness Across All Pages"
+    ],
+    "technologies": [
+      "Nuxt 3",
+      "Vue 3",
+      "TypeScript",
+      "Strapi CMS",
+      "SCSS"
+    ],
+    "country": "UAE",
+    "createdAt": "2026-06-13T10:07:05.442Z",
+    "updatedAt": "2026-06-13T10:07:11.824Z",
+    "image": {
+      "url": "/images/portfolio/boite-de-l-artisan.png",
+      "width": 3024,
+      "height": 1644,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 89,
+    "documentId": "fidtrjtthv27xczpbsj9tvi6",
+    "title": "FitCatch",
+    "description": "FitCatch is a boutique fitness platform in Madrid that lets people discover and book studio classes — Pilates, Barre, Yoga, Sculpt, Strength and more — and pay only for the classes they attend, with no subscriptions or commitments.\n\nCore Functionality:\n– Native iOS and Android apps plus a companion web app for browser-based booking\n– Pay-per-class booking system with instant reservations and no membership required\n– Studio-side partner flow letting boutique studios list classes and control their own schedules\n– Marketing website with full analytics and App Store / Google Play distribution",
+    "order": 24,
+    "category": "SaaS Platform",
+    "featured": true,
+    "confidential": null,
+    "website": "https://www.fitcatch.co/",
+    "results": [
+      "Built Cross-Platform iOS and Android Apps with Flutter",
+      "Engineered a Pay-Per-Class Booking System with No Subscriptions",
+      "Developed a Companion Web App for Browser-Based Booking",
+      "Designed and Built the Marketing Website with Full GTM and Analytics Setup",
+      "Launched on the App Store and Google Play, Including Store Listings and Screenshots",
+      "Configured Firebase Backend, DNS, and Staging Environments"
+    ],
+    "technologies": [
+      "Flutter",
+      "Firebase",
+      "Nuxt 3",
+      "TypeScript"
+    ],
+    "country": null,
+    "createdAt": "2026-06-13T10:10:48.639Z",
+    "updatedAt": "2026-06-13T10:10:48.639Z",
+    "image": {
+      "url": "/images/portfolio/fitcatch.png",
+      "width": 3012,
+      "height": 1636,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 87,
+    "documentId": "khi7b5kht6b60ua7wkn84yo9",
+    "title": "Mooodify",
+    "description": "Immersive, story-driven website for Mooodify — a Lebanese emotional wellness app designed to help youth navigate their thoughts with clarity and compassion. The site blends expressive motion, mindful storytelling, and a soft visual identity to mirror the app’s purpose: guiding users from overthinking to inner calm.",
+    "order": 29,
+    "category": "Brand & Marketing",
+    "featured": true,
+    "confidential": null,
+    "website": "https://mooodify.com/",
+    "results": [
+      "Developed a mobile-first, emotionally engaging browsing experience",
+      "Integrated fluid animations that enhance storytelling and user retention",
+      "Translated a complex emotional concept into a clean, relatable digital journey"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "JavaScript",
+      "SCSS"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:18:50.301Z",
+    "updatedAt": "2026-06-13T10:08:57.096Z",
+    "image": {
+      "url": "/images/portfolio/mooodify.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 96,
+    "documentId": "x2eq699pr3fjzb3psj1dcoir",
+    "title": "Elite Midwifery",
+    "description": "Elite Midwifery is the practice of Gabriella Younes, a registered midwife and IBCLC lactation consultant in Antelias, Lebanon, offering birth preparation, prenatal fitness, lactation and postpartum support online and in person.\n\nCore Functionality:\n- Editorial-style, long-form marketing website built around an emotional narrative arc from pregnancy through postpartum\n- Five dedicated service lines: birth preparation course, prenatal fitness program, lactation consulting, postpartum support, and colostrum harvesting\n- Content layer covering blog, podcast, events, reviews, FAQ, and partner benefits\n- Free consultation booking, lead capture, and online course delivery through an integrated CRM platform\n- Local SEO targeting the Lebanese market alongside a worldwide online offering\n- Static-first architecture with optimized imagery for fast load on mobile networks",
+    "order": 29,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "http://elite-midwifery.vercel.app",
+    "results": [
+      "Designed and Built an Editorial-Led Service Website from Scratch",
+      "Architected a Five-Service Information Structure with Dedicated Journeys",
+      "Built a Content Layer for Blog, Podcast, Events, and Reviews",
+      "Integrated a CRM Platform for Booking, Forms, and Course Delivery",
+      "Implemented Local SEO for the Lebanese Market",
+      "Delivered a Static-First Architecture for Sub-Second Load Times",
+      "Optimized Performance, SEO, and Mobile Responsiveness Across All Pages"
+    ],
+    "technologies": [
+      "Astro",
+      "TypeScript",
+      "SCSS",
+      "GoHighLevel",
+      "Vercel"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2026-08-18T14:03:22.921Z",
+    "updatedAt": "2026-08-18T14:04:40.022Z",
+    "image": {
+      "url": "/images/portfolio/elite-midwifery.png",
+      "width": 1517,
+      "height": 821,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 8,
+    "documentId": "v128hmqxv1a4h5vmntjkwpna",
+    "title": "Bayté Azka",
+    "description": "Minimalist Shopify store built for a lifestyle brand blending modern simplicity with everyday functionality. Designed with a sales-first approach - combining lean UI, strong CTAs, and a frictionless checkout experience to convert traffic into loyal customers.",
+    "order": 30,
+    "category": "E-Commerce",
+    "featured": true,
+    "confidential": null,
+    "website": "https://bayteazka.com/",
+    "results": [
+      "Established a consistent product page structure for faster testing and scalability",
+      "Built a solid pixel and tracking foundation for performance-driven marketing",
+      "Created a cohesive brand experience optimized for conversion and retention"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:16:44.431Z",
+    "updatedAt": "2025-11-10T15:16:44.431Z",
+    "image": {
+      "url": "/images/portfolio/bayte-azka.png",
+      "width": 1434,
+      "height": 776,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 78,
+    "documentId": "rfyqd3pei5hxeacl7ybhpcxr",
+    "title": "Collabfront",
+    "description": "CollabFront is an Influencer Marketplace Platform that connects brands with content creators/influencers for collaborations. \nCore Functionality:\n- Brands can discover and hire creators for social media collaborations\n- Creators can showcase portfolios, set service pricing, and manage projects\n- Supports multiple collaboration types: paid services, barter/product exchange, and custom offers\n- Freemium model with Pro subscriptions for enhanced features\n- Built-in escrow system, messaging, reviews, and project management",
+    "order": 31,
+    "category": "SaaS Platform",
+    "featured": false,
+    "confidential": false,
+    "website": "https://collabfront.me",
+    "results": [
+      "Built Complete Freemium Influencer Marketplace from Scratch",
+      "Engineered Multi-Channel Collaboration System",
+      "Created Advanced Creator Monetization & Verification Platform",
+      "Optimized Platform Performance & Admin Operations"
+    ],
+    "technologies": [
+      "PHP",
+      "MySQL",
+      "Wordpress",
+      "jQuery",
+      "AJAX",
+      "Digital Ocean"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2026-02-10T13:45:03.981Z",
+    "updatedAt": "2026-02-10T14:05:41.411Z",
+    "image": {
+      "url": "/images/portfolio/collabfront.png",
+      "width": 1461,
+      "height": 815,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 71,
+    "documentId": "grgjr384qo8pb6e5x4y1fwfr",
+    "title": "BeastMeat",
+    "description": "Marketing and conversion-focused website for Beast Meat, a premium butchery, kitchen, and live-fire catering brand in Dubai. The site presents three core services—Butchery (dry-aged cuts, Wagyu, global sourcing), Kitchen (delivery), and Catering (events)—with a dark, high-end aesthetic, strong typography, and clear paths to order, call, and WhatsApp. Built for performance, SEO, and mobile-first browsing, with smooth scrolling, image optimization, and structured content across Home, service pages, About, and Contact with a working form.",
+    "order": 33,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": false,
+    "website": "https://beastmeat.com",
+    "results": [
+      "Streamlined ordering with one-click access to Deliverect, phone, and WhatsApp from every page",
+      "Built conversion-focused CTAs across all service pages to eliminate friction in the customer journey",
+      "Implemented smooth animations and premium UX to increase engagement and time on site",
+      "Optimized for SEO with structured meta, sitemaps, and contact forms to capture high-intent leads"
+    ],
+    "technologies": [
+      "Nuxt4",
+      "Vue3",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "country": "UAE",
+    "createdAt": "2026-02-10T13:51:06.831Z",
+    "updatedAt": "2026-02-10T13:51:06.831Z",
+    "image": {
+      "url": "/images/portfolio/beastmeat.png",
+      "width": 1444,
+      "height": 811,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 67,
+    "documentId": "v8fxaepii4cytjmlga6t4pzn",
+    "title": "Drape Fashion",
+    "description": "Boutique-style fashion e-commerce platform showcasing expertly draped evening, casual, and formal dresses with a focus on inclusivity, refined silhouettes, and effortless elegance. The site elevates product storytelling through curated collections, clear occasion-based browsing, and premium visuals that reflect craftsmanship and accessible luxury.",
+    "order": 34,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://drapefashion.com/",
+    "results": [
+      "Structured occasion and collection navigation to streamline discoverability of evening, bridal, and formal wear",
+      "Enhanced product detail pages with inclusive size messaging and rich imagery for refined dress presentations",
+      "Optimized responsive layouts to deliver a boutique-like browsing experience across mobile and desktop",
+      "Implemented made-to-order and ready-to-shop flows to support both bespoke tailoring and quick purchases",
+      "Integrated clear size guides and policy info to reduce purchase uncertainty and improve conversion"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Qatar",
+    "createdAt": "2026-01-05T15:34:00.883Z",
+    "updatedAt": "2026-01-05T15:48:18.130Z",
+    "image": {
+      "url": "/images/portfolio/drape-fashion.png",
+      "width": 3024,
+      "height": 1640,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 81,
+    "documentId": "f02fdnz0dcwj8m4j7sk0kvxq",
+    "title": "HydroShield Arabia",
+    "description": "Bilingual corporate website for a Saudi-based waterproofing solutions provider, designed to convey reliability and technical expertise. Built with a clean, structured layout that enhances clarity, professionalism, and multilingual accessibility.",
+    "order": 35,
+    "category": "Brand & Marketing",
+    "featured": false,
+    "confidential": false,
+    "website": "https://www.hydroshieldarabia.com/",
+    "results": [
+      "Implemented bilingual architecture with seamless language switching",
+      "Optimized crawlability and on-page SEO for regional visibility",
+      "Delivered fast time-to-content for technical services and solutions"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "JavaScript",
+      "SCSS",
+      "i18n"
+    ],
+    "country": "Saudi Arabia",
+    "createdAt": "2025-11-10T15:20:08.153Z",
+    "updatedAt": "2026-04-17T13:23:46.302Z",
+    "image": {
+      "url": "/images/portfolio/hydroshield-arabia.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 18,
+    "documentId": "cwffg0uf5er57qgx16dd87xl",
+    "title": "Coords Concept Store",
+    "description": "Multi-brand Shopify experience designed for immersive product discovery and seamless navigation. The site highlights each brand through custom sections, refined filtering, and a layout built to encourage deeper catalog exploration.",
+    "order": 36,
+    "category": "E-Commerce",
+    "featured": true,
+    "confidential": null,
+    "website": "https://coordsconcept.com/",
+    "results": [
+      "Implemented dynamic brand sections to enhance multi-brand navigation",
+      "Refined mobile filtering for faster and more intuitive product exploration",
+      "Delivered a smooth, boutique-like browsing flow across all devices"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "UAE",
+    "createdAt": "2025-11-10T15:21:12.601Z",
+    "updatedAt": "2025-11-10T15:21:27.242Z",
+    "image": {
+      "url": "/images/portfolio/coords-concept-store.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 23,
+    "documentId": "h08lz88qwpvgxzh8sv65k0oe",
+    "title": "RacySuits",
+    "description": "Luxury Shopify storefront for a premium swimwear brand, built with custom Liquid sections and GSAP animations for a smooth, motion-driven experience. Designed to feel elegant, fast, and immersive — blending bold visuals with refined technical craftsmanship.",
+    "order": 37,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://racysuits.com/",
+    "results": [
+      "Developed bespoke Liquid components for dynamic product layouts",
+      "Integrated GSAP animations for fluid, brand-driven transitions",
+      "Delivered a luxury storefront combining style, performance, and precision"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "GSAP",
+      "CSS3"
+    ],
+    "country": "USA",
+    "createdAt": "2025-11-10T15:23:01.685Z",
+    "updatedAt": "2025-11-10T15:23:18.381Z",
+    "image": {
+      "url": "/images/portfolio/racysuits.png",
+      "width": 1440,
+      "height": 809,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 25,
+    "documentId": "csvgs2pndlpeivruvbcuus2d",
+    "title": "Ripped",
+    "description": "A high-performance Shopify store for an elite athleisure brand, created to reflect the relentless spirit of athletes and grinders alike. Built with minimalist design and powerful browsing flows, the storefront emphasises premium materials, gear durability, and a bold brand narrative through clean layouts and effortless device-responsive shopping.\n",
+    "order": 38,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://rippedny.com/",
+    "results": [
+      "Created a streamlined product discovery experience aligned with a high-performance brand identity",
+      "Optimised mobile shopping flows and checkout for athletic audiences on the go",
+      "Delivered visual consistency across theme, brand typography, and minimal UI that elevates the athleisure tone"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "USA",
+    "createdAt": "2025-11-10T15:24:14.508Z",
+    "updatedAt": "2025-11-10T15:24:14.508Z",
+    "image": {
+      "url": "/images/portfolio/ripped.png",
+      "width": 1437,
+      "height": 774,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 77,
+    "documentId": "vz7x99s0tkhkc6j4nt2u1j1e",
+    "title": "Landini",
+    "description": "Landini Milano is a fashion e-commerce experience built to elevate a premium brand through a refined digital presence and a conversion-focused storefront. The project involved redesigning the online shopping journey, structuring collections and product storytelling, and implementing custom Shopify components tailored to fashion merchandising. The focus was on performance, mobile UX, and creating a browsing experience that feels editorial, intentional, and aligned with a high-end brand identity.",
+    "order": 40,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://landinimilano.com",
+    "results": [
+      "Delivered a premium, fashion-first Shopify storefront aligned with the brand’s positioning",
+      "Improved product discovery through structured collections and clearer merchandising",
+      "Enhanced mobile shopping experience with optimized layouts and interactions",
+      "Implemented custom sections to support storytelling and brand differentiation",
+      "Reduced friction in the purchase flow, leading to stronger conversion potential",
+      "Established a scalable foundation for future collections, campaigns, and content"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "SCSS/CSS",
+      "Shopify Metaobjects"
+    ],
+    "country": "Saudi Arabia",
+    "createdAt": "2026-02-10T14:02:08.133Z",
+    "updatedAt": "2026-02-10T14:04:23.397Z",
+    "image": {
+      "url": "/images/portfolio/landini.png",
+      "width": 1440,
+      "height": 811,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 76,
+    "documentId": "vdfhdohb6lq0s0s8gvum4347",
+    "title": "Weave Beirut",
+    "description": "Weave Beirut is a lifestyle e-commerce platform centered on modern home textiles, cushions, and décor designed to bring warmth, texture, and personality into everyday living spaces. The project focused on building a clean, product-driven Shopify experience that balances aesthetic storytelling with a frictionless shopping journey. The site was structured to highlight collections, improve discoverability, and support scalable merchandising while maintaining a calm, editorial visual identity aligned with the brand’s positioning.",
+    "order": 41,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://weavebeirut.com",
+    "results": [
+      "Launched a full e-commerce experience tailored for a home décor and lifestyle brand",
+      "Structured collections and product taxonomy for easier browsing and discovery",
+      "Created a visually calm, editorial shopping flow aligned with brand identity",
+      "Optimized mobile UX for product exploration and faster purchase decisions",
+      "Implemented scalable merchandising structure for cushions, textiles, and décor",
+      "Built a foundation for ongoing growth through campaigns, new collections, and content"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "SCSS/CSS"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2026-02-10T14:04:00.024Z",
+    "updatedAt": "2026-02-10T14:04:05.152Z",
+    "image": {
+      "url": "/images/portfolio/weave-beirut.png",
+      "width": 1440,
+      "height": 813,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 11,
+    "documentId": "qi5hzrj7lxrxq3f19lmnbd4k",
+    "title": "HOBO Beirut",
+    "description": "Dark, minimalist Shopify storefront crafted to reflect the brand’s refined aesthetic. The experience focuses on smooth navigation, visual balance, and a curated shopping flow that feels both premium and effortless.",
+    "order": 48,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://hobobeirut.com/",
+    "results": [
+      "Created a strong, cohesive brand presence through minimal UI and dark tones",
+      "Ensured consistent add-to-cart behavior and seamless browsing flow",
+      "Delivered an elegant, stable storefront optimized for brand storytelling"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:18:10.097Z",
+    "updatedAt": "2025-11-10T15:18:10.097Z",
+    "image": {
+      "url": "/images/portfolio/hobo-beirut.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 9,
+    "documentId": "z7nro5sgiak11139dcg3fudz",
+    "title": "BangoCart",
+    "description": "Straightforward Shopify build for a modern gadget store, designed to balance clarity, speed, and seamless navigation. The interface emphasizes quick product discovery and a consistent brand flow across devices.",
+    "order": 49,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://bangocart.com/",
+    "results": [
+      "Built a lightweight, high-performing storefront for everyday usability",
+      "Implemented modular sections for flexible product management",
+      "Delivered a cohesive mobile-first shopping experience"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:15:00.080Z",
+    "updatedAt": "2025-11-10T15:16:53.442Z",
+    "image": {
+      "url": "/images/portfolio/bangocart.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 3,
+    "documentId": "jowrikcl34a48cc03a2dobh0",
+    "title": "AUS Trade",
+    "description": "Sleek, authority-building landing site for a UAE-based trade and supply company, designed to instill trust through clarity, structure, and visual credibility. The website aligns with Australian quality standards while maintaining a professional UAE-market appeal.",
+    "order": 50,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://www.austrade.ae/",
+    "results": [
+      "Established high trust through clean structure and visual proof points",
+      "Streamlined lead capture with focused CTAs and minimal friction",
+      "Delivered a fast, professional interface optimized for corporate visibility"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "JavaScript",
+      "SCSS"
+    ],
+    "country": "UAE",
+    "createdAt": "2025-11-10T15:13:35.407Z",
+    "updatedAt": "2025-11-10T15:14:13.135Z",
+    "image": {
+      "url": "/images/portfolio/aus-trade.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 20,
+    "documentId": "xn2dqrjh2fisxeoqlagf5s48",
+    "title": "Rude Studios",
+    "description": "Minimalist Shopify storefront for a Lebanese concept store blending contemporary fashion with a curated digital experience. Designed for speed, simplicity, and conversion — allowing the products to take center stage through refined layouts and a smooth, distraction-free flow.",
+    "order": 58,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://rudestudios.co/",
+    "results": [
+      "Implemented curated product layouts for faster browsing and discovery",
+      "Optimized mobile product pages and cart UX for seamless purchasing",
+      "Delivered a clean, responsive storefront that amplifies brand minimalism"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:22:05.222Z",
+    "updatedAt": "2025-11-10T15:22:05.222Z",
+    "image": {
+      "url": "/images/portfolio/rude-studios.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 61,
+    "documentId": "rqfcz3r9fzkglcbz98hjpwbz",
+    "title": "TOFF",
+    "description": "Minimalist Shopify storefront for a Beirut-based fashion brand, crafted with crisp layouts and an emphasis on visual balance. Built to reflect TOFF’s refined aesthetic while ensuring a smooth, performance-driven shopping experience across all devices.",
+    "order": 64,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://toffbeirut.com/",
+    "results": [
+      "Delivered a responsive, high-performing user experience across all screen sizes",
+      "Streamlined cart and checkout flow for effortless purchasing",
+      "Maintained visual simplicity aligned with the brand’s minimalist identity"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:27:02.982Z",
+    "updatedAt": "2025-11-10T15:43:55.647Z",
+    "image": {
+      "url": "/images/portfolio/toff.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 27,
+    "documentId": "jruut6rs7yklthvo7eu55ho7",
+    "title": "PromoTeam",
+    "description": "Optimized and extended an existing WordPress website for a leading events and exhibitions company. The site was restructured for smoother navigation, faster performance, and a cleaner visual hierarchy that highlights services and upcoming events with clarity.",
+    "order": 65,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://promoteam.me/",
+    "results": [
+      "Enhanced website performance and load efficiency by 70%",
+      "Improved mobile event discovery through refined layout and flow",
+      "Delivered a cleaner UI and more intuitive browsing experience for visitors"
+    ],
+    "technologies": [
+      "WordPress",
+      "Elementor",
+      "PHP",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:26:29.737Z",
+    "updatedAt": "2025-11-10T15:26:29.737Z",
+    "image": {
+      "url": "/images/portfolio/promoteam.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 31,
+    "documentId": "jgl5uc706ziv28cjho27hn1a",
+    "title": "Orientals By Zeina",
+    "description": "Custom Shopify storefront for a fashion and home décor brand blending oriental heritage with modern design. The website was built to reflect the brand’s artistic identity through refined layouts, elegant typography, and smooth browsing across collections. ",
+    "order": 68,
+    "category": "E-Commerce",
+    "featured": null,
+    "confidential": null,
+    "website": "https://orientalsbyzeina.com/",
+    "results": [
+      "Developed an elegant, culturally inspired storefront for a luxury fashion brand",
+      "Refined product and collection layouts for seamless mobile and desktop navigation",
+      "Delivered a balanced user experience combining heritage design with modern e-commerce performance"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:27:58.913Z",
+    "updatedAt": "2025-11-10T15:27:58.913Z",
+    "image": {
+      "url": "/images/portfolio/orientals-by-zeina.png",
+      "width": 1440,
+      "height": 808,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 33,
+    "documentId": "tfw3yb0l0vwx0gd2kpbx8yc7",
+    "title": "MadMindz",
+    "description": "High-performance website built with Nuxt.js and a headless CMS, blending bold creative energy with structured, conversion-oriented design. Developed to help the agency communicate its services with clarity, while enabling effortless content management and scalability.",
+    "order": 70,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://madmindz.com/",
+    "results": [
+      "Integrated a flexible CMS for rapid content publishing and page creation",
+      "Enhanced lead quality through clearer service flows and contact pathways",
+      "Delivered a visually dynamic yet performance-optimized agency experience"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "Strapi",
+      "Node.js",
+      "JavaScript",
+      "SCSS"
+    ],
+    "country": "Australia",
+    "createdAt": "2025-11-10T15:30:42.367Z",
+    "updatedAt": "2025-11-10T15:30:42.367Z",
+    "image": {
+      "url": "/images/portfolio/madmindz.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 62,
+    "documentId": "ltvov3p6vaqer3r3vkvhm91q",
+    "title": "SmartFit KSA",
+    "description": "WordPress website for an EMS fitness center in Saudi Arabia, designed to communicate energy, credibility, and results. Built with clear service presentation, persuasive copy sections, and a fast inquiry flow to convert visitors into leads.",
+    "order": 90,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://smartfitksa.com/",
+    "results": [
+      "Improved website performance and lead generation flow",
+      "Streamlined service structure for clearer user understanding",
+      "Delivered a modern, conversion-ready design aligned with fitness branding"
+    ],
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Saudi Arabia",
+    "createdAt": "2025-11-10T15:31:51.690Z",
+    "updatedAt": "2025-11-10T15:44:15.794Z",
+    "image": {
+      "url": "/images/portfolio/smartfit-ksa.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 41,
+    "documentId": "m7me0vjckr2ui1nbyb9ili20",
+    "title": "Med & More",
+    "description": "WordPress website for a medical services provider, designed to simplify complex information through a clean structure and intuitive navigation. Built with clarity, accessibility, and trust in mind — helping users find the right service and book appointments with ease.",
+    "order": 101,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://medandmore.co/",
+    "results": [
+      "Improved task completion with clear information architecture and flow",
+      "Enhanced mobile experience through optimized structure and performance",
+      "Delivered a professional, user-friendly site aligned with medical credibility"
+    ],
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "UAE",
+    "createdAt": "2025-11-10T15:33:25.773Z",
+    "updatedAt": "2025-11-10T15:33:25.773Z",
+    "image": {
+      "url": "/images/portfolio/med-more.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 39,
+    "documentId": "z3wt0p9vz27kqky1g63erjy0",
+    "title": "Gino Pro Training",
+    "description": "Lean WordPress website for a personal training brand, built to establish credibility and drive lead generation. The design focuses on speed, clarity, and trust — with a structure that highlights services, results, and booking opportunities in a clean, modern layout.",
+    "order": 150,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://ginopro-training.com/",
+    "results": [
+      "Developed mobile-first layouts for accessible, fast browsing",
+      "Optimized page structure for clear service presentation and conversion",
+      "Delivered a lightweight, performance-driven site that builds client trust"
+    ],
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:32:29.692Z",
+    "updatedAt": "2025-11-10T15:32:29.692Z",
+    "image": {
+      "url": "/images/portfolio/gino-pro-training.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 43,
+    "documentId": "x9bx5p1jlvl6kwgigo0okrvr",
+    "title": "Stamina Club",
+    "description": "Dynamic WordPress website for a high-energy gym brand, built to engage fitness enthusiasts through bold visuals and clear offerings. The site emphasizes seamless navigation, responsive schedules, and quick booking flows to convert visitors into active members.",
+    "order": 199,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": null,
+    "website": "https://staminaorder.com/stamina-club/",
+    "results": [
+      "Improved booking flow for faster member inquiries and sign-ups",
+      "Developed responsive schedule and class sections for mobile usability",
+      "Delivered a visually bold, performance-oriented experience for fitness audiences"
+    ],
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "JavaScript",
+      "CSS3"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:34:12.956Z",
+    "updatedAt": "2025-11-10T15:34:12.956Z",
+    "image": {
+      "url": "/images/portfolio/stamina-club.jpg",
+      "width": 1440,
+      "height": 810,
+      "alternativeText": null
+    }
+  },
+  {
+    "id": 63,
+    "documentId": "tflliz47iz7pj5dhhfh5u7av",
+    "title": "Facility Management Platform",
+    "description": "Custom WordPress platform developed for a leading Australian facility management company, built to support modular workspace and storage operations. I contributed as a full-stack developer, handling both front-end and back-end implementation — from crafting dynamic dashboards and booking modules to structuring a scalable content system within WordPress. The project focused on performance, maintainability, and a seamless user journey across devices, aligning functionality with a refreshed brand identity.\n",
+    "order": 220,
+    "category": "Brand & Marketing",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Developed a fully custom WordPress solution tailored for complex facility workflows",
+      "Built dynamic dashboards and interactive booking modules with smooth user flows",
+      "Delivered a high-performance, brand-aligned platform optimized for scalability"
+    ],
+    "technologies": [
+      "WordPress",
+      "PHP",
+      "JavaScript",
+      "SCSS",
+      "MySQL"
+    ],
+    "country": "Australia",
+    "createdAt": "2025-11-10T15:31:18.060Z",
+    "updatedAt": "2025-11-10T16:11:20.376Z",
+    "image": null
+  },
+  {
+    "id": 59,
+    "documentId": "eltbup1udtm57lupbrf2yvqh",
+    "title": "HTML Drag-and-Drop Editor",
+    "description": "Custom-built HTML editor developed with Vue.js and GrapesJS, designed to let non-technical users visually create and manage webpage templates through an intuitive drag-and-drop interface. I contributed as a front-end developer, implementing real-time preview synchronization, modular block components, and clean import/export logic for template portability.\n\nThe editor was engineered for simplicity — blending a low learning curve with advanced customization. Users could build, modify, and reuse templates without touching code, while maintaining full design control. Its live rendering engine ensured instant visual feedback, making the editing experience feel responsive, modern, and code-accurate.",
+    "order": 230,
+    "category": "Custom Development",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Developed a modular drag-and-drop system tailored for non-technical editors",
+      "Implemented real-time preview rendering for immediate visual feedback",
+      "Enabled template portability through robust import/export functionality"
+    ],
+    "technologies": [
+      "Vue.js",
+      "GrapesJS",
+      "JavaScript",
+      "SCSS"
+    ],
+    "country": "Canada",
+    "createdAt": "2025-11-10T15:36:35.650Z",
+    "updatedAt": "2025-11-10T15:39:06.337Z",
+    "image": null
+  },
+  {
+    "id": 55,
+    "documentId": "suo8ytqe440yndj0ylk849nx",
+    "title": "Shopify Review App",
+    "description": "Custom-built Shopify review system designed to seamlessly integrate with the storefront while maintaining full design flexibility and performance. I contributed to this project as a front-end developer, building the entire review interface, Liquid components, and dynamic states that allowed users to submit, browse, and filter reviews without disrupting the store’s visual flow.\n\nThe interface was crafted to match Shopify’s native structure - lightweight, asynchronous, and visually cohesive with the theme. It included interactive star ratings, image attachments, verified-purchase badges, and dynamic pagination optimized for speed and clarity. Every element was designed to feel native to the storefront while giving the client total creative control over layout and styling.",
+    "order": 231,
+    "category": "Custom Development",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Developed a fully custom review interface embedded within Shopify product pages",
+      "Ensured fast, dynamic user interactions through lightweight asynchronous rendering",
+      "Delivered a visually cohesive, brand-consistent review experience without third-party plugins"
+    ],
+    "technologies": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "AJAX",
+      "CSS3"
+    ],
+    "country": "Canada",
+    "createdAt": "2025-11-10T15:37:14.211Z",
+    "updatedAt": "2025-11-10T15:37:14.211Z",
+    "image": null
+  },
+  {
+    "id": 60,
+    "documentId": "jt5fmchh2lua9nhctbkd14c9",
+    "title": "Workflow Management System",
+    "description": "A modular workflow management platform built with Vue.js to visualize, automate, and gamify internal processes. I contributed as a front-end developer, designing a component-based interface where every workflow operated through configurable triggers and actions — allowing users to chain tasks, monitor live progress, and receive immediate visual feedback upon completion.\n\nThe system featured dynamic modules that adapted to each team’s operations, integrating task states, conditional progress bars, and animated transitions to maintain user focus. Its real-time design encouraged productivity by rewarding task completions, while the intuitive layout made even complex processes feel lightweight and manageable.",
+    "order": 233,
+    "category": "Custom Development",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Developed modular UI components supporting configurable triggers and actions",
+      "Implemented real-time state updates and visual progress animations",
+      "Delivered a responsive, gamified interface that increased workflow efficiency and user engagement"
+    ],
+    "technologies": [
+      "Vue.js",
+      "JavaScript",
+      "SCSS",
+      "RESTful API"
+    ],
+    "country": "Canada",
+    "createdAt": "2025-11-10T15:37:44.395Z",
+    "updatedAt": "2025-11-10T15:41:30.179Z",
+    "image": null
+  },
+  {
+    "id": 50,
+    "documentId": "op9g2ajrkuq3nq2akjrj8y3w",
+    "title": "Music Platform Rebrand",
+    "description": "Front-end rebrand and interface overhaul for a U.S.-based platform connecting creators and brands through licensed music collaborations. I contributed as a front-end developer, translating the new brand identity into a modern, responsive interface built for scalability and clarity. The project involved rebuilding key UI components, refining accessibility, and optimizing user flows without disrupting existing backend functionality.\n\nThe rebrand focused on aligning visual design with the company’s creative direction — brighter color systems, improved contrast, and smoother animations — resulting in a platform that feels more intuitive, cohesive, and creator-centric.",
+    "order": 248,
+    "category": "SaaS Platform",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Executed a complete front-end rebrand for a U.S.-based creative platform",
+      "Rebuilt interface components for visual consistency and performance",
+      "Enhanced usability and responsiveness across devices during migration"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "JavaScript",
+      "SCSS",
+      "GSAP",
+      "RESTful API",
+      "Pinia"
+    ],
+    "country": "USA",
+    "createdAt": "2025-11-10T15:36:12.790Z",
+    "updatedAt": "2025-11-10T15:36:12.790Z",
+    "image": null
+  },
+  {
+    "id": 48,
+    "documentId": "yd3cg8b8fwz8zyypnscg97uh",
+    "title": "Food Delivery Platform",
+    "description": "An on-demand delivery system developed for an African market, built with a modern front-end architecture to support rapid order flows, real-time updates, and seamless user journeys. I worked as the front-end developer, implementing user-facing components that enabled drivers, merchants and users to interact smoothly, while maintaining brand alignment and performance under high load. The interface supports quick ordering of groceries, meals and essentials, and is designed for mobile-first environments with variable connectivity.",
+    "order": 249,
+    "category": "SaaS Platform",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Crafted responsive, performance-optimised UI for fast ordering and tracking",
+      "Built real-time status updates and visual cues for delivery stages",
+      "Delivered a front-end experience capable of handling large order volumes and diverse device conditions"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "JavaScript",
+      "SCSS",
+      "Vuex",
+      "Web Sockets",
+      "RESTful API"
+    ],
+    "country": "Africa",
+    "createdAt": "2025-11-10T15:35:44.405Z",
+    "updatedAt": "2025-11-10T15:35:44.405Z",
+    "image": null
+  },
+  {
+    "id": 46,
+    "documentId": "rt07nxiayy6vkfp3mian8lbi",
+    "title": "Book Reading Platform",
+    "description": "A bilingual e-reading platform built to provide an accessible, responsive reading experience across Arabic and English audiences. I contributed as a front-end developer, designing a seamless in-browser ePub reader with progress tracking, personal libraries, and chapter-level routing for smooth navigation.\n\nThe platform was engineered for long-form content consumption — supporting clean typography, dark mode readability, and state persistence for readers to resume where they left off. It combined speed, usability, and localization, creating an inclusive environment for digital reading communities.",
+    "order": 250,
+    "category": "SaaS Platform",
+    "featured": null,
+    "confidential": true,
+    "website": null,
+    "results": [
+      "Built a bilingual reading experience supporting Arabic and English",
+      "Implemented in-browser ePub rendering with chapter-level navigation",
+      "Created persistent reading progress and personal library features"
+    ],
+    "technologies": [
+      "Nuxt.js",
+      "Vue.js",
+      "JavaScript",
+      "ePub.js",
+      "SCSS"
+    ],
+    "country": "Lebanon",
+    "createdAt": "2025-11-10T15:34:49.715Z",
+    "updatedAt": "2025-11-10T15:35:01.592Z",
+    "image": null
+  }
+]

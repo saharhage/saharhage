@@ -1,5 +1,6 @@
-const STRAPI_URL =
-  "https://meaningful-art-5d6c04fcf7.strapiapp.com/api/public-projects?populate=*&pagination[pageSize]=1000";
+// Portfolio content lives in the repo (exported from Strapi, which is no
+// longer used). Images are served from /public/images/portfolio.
+import projectData from "~/data/projects.json";
 
 const FALLBACK_CATEGORIES = [
   "All",
@@ -31,69 +32,21 @@ const transformProject = (project) => ({
   updatedAt: project.updatedAt,
 });
 
+const PROJECTS = projectData
+  .map(transformProject)
+  .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+const CATEGORIES = (() => {
+  const unique = [...new Set(projectData.map((p) => p.category))].filter(Boolean);
+  return unique.length ? ["All", ...unique.sort()] : FALLBACK_CATEGORIES;
+})();
+
 export const useProjects = () => {
-  // Fetched during SSR so projects are in the server-rendered HTML.
-  // Previously this ran client-side only, which meant search engines and
-  // link previews saw an empty portfolio.
-  //
-  // Failure is non-fatal by design: if Strapi is slow or down the page still
-  // renders, just without projects. Never let the CMS take the site down.
-  const fetchProjectData = async () => {
-    const response = await $fetch(STRAPI_URL, {
-      timeout: 8000,
-      headers: {
-        "User-Agent": "saharhage.com",
-        Accept: "application/json",
-      },
-    });
-
-    if (!response?.data) return { projects: [], categories: FALLBACK_CATEGORIES, ok: false };
-
-    const projects = response.data
-      .map(transformProject)
-      .sort((a, b) => (a.order || 0) - (b.order || 0));
-
-    const unique = [...new Set(response.data.map((p) => p.category))].filter(Boolean);
-
-    return { projects, categories: ["All", ...unique.sort()], ok: true };
-  };
-
-  const { data, pending, error, refresh } = useAsyncData(
-    "public-projects",
-    async () => {
-      try {
-        return await fetchProjectData();
-      } catch (err) {
-        console.error("Failed to fetch projects (SSR):", err);
-        // Non-fatal: the page still renders. The client retries below, so the
-        // worst case matches the old client-only behaviour rather than a
-        // blank portfolio.
-        return { projects: [], categories: FALLBACK_CATEGORIES, ok: false };
-      }
-    },
-    {
-      default: () => ({ projects: [], categories: FALLBACK_CATEGORIES, ok: false }),
-    },
-  );
-
-  // If the server could not reach the CMS, try again from the browser once
-  // mounted. Server-side blocks (WAF, IP reputation, bot rules) usually do not
-  // apply to a real browser request from the user's own network. This is what
-  // guarantees the change can never be worse than the old client-only fetch.
-  const clientRetried = ref(false);
-  onMounted(async () => {
-    if (data.value?.ok || clientRetried.value) return;
-    clientRetried.value = true;
-    try {
-      data.value = await fetchProjectData();
-    } catch (err) {
-      console.error("Failed to fetch projects (client retry):", err);
-    }
-  });
-
-  const allProjects = computed(() => data.value?.projects ?? []);
-  const categories = computed(() => data.value?.categories ?? FALLBACK_CATEGORIES);
-  const isLoading = pending;
+  const allProjects = computed(() => PROJECTS);
+  const categories = computed(() => CATEGORIES);
+  const isLoading = ref(false);
+  const error = ref(null);
+  const refresh = async () => {};
 
   // Reactive filter state
   const selectedCategory = ref("All");
